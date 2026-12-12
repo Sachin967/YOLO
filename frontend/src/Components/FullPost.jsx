@@ -219,185 +219,205 @@ const FullPost = ({
 	return (
 		<div>
 			<Modal
-				variant=""
 				motionPreset="scale"
-				className=""
 				onClose={onClosePostModal}
-				size="full"
+				size={{ base: "full", md: "6xl" }}
+				isCentered
 				isOpen={isPostModalOpen}>
-				<ModalOverlay bg="rgba(0, 0, 0, 0.7)" />
-				<ModalContent style={{ backgroundColor: "rgb(255, 255, 255)" }}>
-					<ModalHeader bg="black" className="px-0 bg-transparent py-0">
-						<ModalCloseButton className="text-white " />
-					</ModalHeader>
-					<ModalBody bg={"black"} className="flex  bg-transparent justify-center relative">
-						<img className="w-[550px]  mr-60 h-[687px]" src={poster?.media} alt="" />
-						<div className="absolute flex top-5 right-0  text-white border-t border-l border-zinc-700  overflow-y-scroll max-h-[535px]">
-							<div className="flex flex-col w-[350px] h-screen">
-								<div className="flex items-center p-3">
-									<Avatar className="m-1" name="Dan Abrahmov" src={userData?.propic?.url} />
-									<div>
-										<a href={`/${userData?.username}`}>
-											{" "}
-											<Heading className="" size="md">
-												{userData?.username}
-											</Heading>
-										</a>
-										<h1 className="text-white  w-40">
-											{specificPost?.location || poster?.location}
-										</h1>
-									</div>
-									<FontAwesomeIcon
-										onClick={onBasicOpen}
-										className="ml-20 text-2xl cursor-pointer"
-										icon={faEllipsis}
-									/>
-								</div>
-								{/* Text content here */}
-								<div className="p-2 border-b border-zinc-700">
-									<Text className="font-poppins font-light text-lg">
-										{specificPost?.textmedia || poster?.textmedia}
-									</Text>
-								</div>
-								{/* Iterate through comments */}
-								{comments.length > 0 &&
-									comments?.map((comment) => (
-										<div key={comment._id} className="p-2 ">
-											<div className="flex text-dimWhite">
-												<a href={`/${comment?.username}`} className="flex ">
-													<Avatar
-														className="m-1"
-														name="Dan Abrahmov"
-														src={comment?.propic?.url}
-													/>
-													<Text className="p-2 font-bold text-sm">{comment?.name}</Text>
-												</a>
-												<Text className="p-2 text-sm">{formatDate(comment?.createdAt)}</Text>
-												<FontAwesomeIcon
-													onClick={() => handleClick(comment._id)}
-													className="text-xl p-2"
-													icon={faEllipsis}
-												/>
-											</div>
-
-											<div className="flex">
-												<Text className="ml-16 text-md">{comment?.content}</Text>
-												<Popover>
-													<PopoverTrigger>
-														<button className="font-semibold text-sm ml-4 text-gray-500 hover:text-white">
-															Reply
-														</button>
-													</PopoverTrigger>
-													<PopoverContent style={{ backgroundColor: "#262626" }}>
-														<PopoverArrow />
-														<PopoverCloseButton />
-														<textarea
-															value={
-																replyText.startsWith(`@${comment?.username}`)
-																	? replyText
-																	: `${replyText}`
-															}
-															className="bg-neutral-700 rounded-r-xl"
-															rows={3}
-															onChange={(e) => setReplyText(e.target.value)}
-															placeholder={`Replying to @${comment?.username}`}
-														/>
-														<button onClick={() => ReplyComment(comment._id)}>Post</button>
-													</PopoverContent>
-												</Popover>
-											</div>
-											{comment?.replies?.length > 0 && (
-												<>
-													<Popover>
-														<PopoverTrigger>
-															<button className="ms-16 text-sm text-gray-400 my-3 hover:underline">
-																-View Replies
-															</button>
-														</PopoverTrigger>
-
-														<PopoverContent
-															style={{
-																backgroundColor: "#262626",
-																marginLeft: "20px",
-																maxWidth: "200px"
-															}}
-															className="absolute left-12">
-															<div className=" mx-3">
-																{comment?.replies.map((reply, index) => (
-																	<div key={index} className="flex flex-col mb-3">
-																		<Link to={`/${reply?.username}`}>
-																			<h2 className="dark:text-white text-black text-base font-bold">
-																				{reply?.username}
-																			</h2>
-																		</Link>
-																		<h2 className="text-text text-sm">
-																			{reply?.replyText}
-																		</h2>
-																	</div>
-																))}
-															</div>
-														</PopoverContent>
-													</Popover>
-												</>
-											)}
-										</div>
-									))}
-								<CommentDeleteModal
-									comments={comments}
-									setComment={setComment}
-									commentId={commentId}
-									containsPostId={containsPostId}
-									onClose={onAlertClose}
-									isOpen={isAlertOpen}
+				<ModalOverlay bg="rgba(0, 0, 0, 0.75)" />
+				<ModalContent className="!m-0 md:!m-4 overflow-hidden md:!rounded-2xl !bg-white dark:!bg-zinc-950 !text-gray-900 dark:!text-gray-100">
+					<ModalCloseButton className="!z-20 !rounded-full !bg-black/50 !text-white hover:!bg-black/70" />
+					<ModalBody className="!p-0">
+						<div className="flex h-[100dvh] flex-col md:h-[min(88vh,820px)] md:flex-row">
+							{/* Image */}
+							<div className="flex shrink-0 items-center justify-center bg-black md:min-w-0 md:flex-1">
+								<img
+									className="max-h-[45vh] w-full object-contain md:h-full md:max-h-none"
+									src={poster?.media}
+									alt={specificPost?.textmedia || poster?.textmedia || "Post"}
 								/>
 							</div>
-						</div>
-						<div className=" w-[351px]  border-l border-t border-zinc-700 absolute bottom-0 right-0">
-							{" "}
-							<div className="flex p-3 justify-between">
-								<div className="flex">
-									<FontAwesomeIcon
-										onClick={() => handleLike(postId)}
-										className={`text-3xl transition-transform cursor-pointer p-3 ${
-											like ? "text-red-700 scale-125" : "text-gray-200"
-										}`}
-										icon={faHeart}
-									/>
-									{likeCount > 0 && (
-										<Text className="font-semibold text-2xl dark:text-white text-black p-2">
-											{" "}
-											{likeCount}
-										</Text>
-									)}
-								</div>
-								<div onClick={() => PostSave(postId)} className="inline-block">
-									{savepost ? (
-										<ImBookmark
-											icon={faBookmark}
-											className="cursor-pointer scale-105 h-14 w-14 p-3 transition-transform text-blue-500"
+
+							{/* Details panel */}
+							<div className="flex min-h-0 flex-1 flex-col border-gray-200 dark:border-zinc-800 md:w-[400px] md:flex-none md:border-l">
+								<div className="flex items-center gap-3 border-b border-gray-200 dark:border-zinc-800 px-4 py-3 pr-14">
+									<Link to={`/${userData?.username}`} onClick={onClosePostModal} className="shrink-0">
+										<Avatar
+											size="sm"
+											name={userData?.name || userData?.username}
+											src={userData?.propic?.url}
 										/>
-									) : (
-										<GrBookmark className="cursor-pointer h-14 w-14 p-3 transition-transform text-gray-300" />
-									)}
+									</Link>
+									<div className="min-w-0 flex-1 leading-tight">
+										<Link
+											to={`/${userData?.username}`}
+											onClick={onClosePostModal}
+											className="block truncate text-[15px] font-semibold hover:underline">
+											{userData?.name || userData?.username}
+										</Link>
+										{(specificPost?.location || poster?.location) && (
+											<p className="truncate text-sm text-gray-500">
+												{specificPost?.location || poster?.location}
+											</p>
+										)}
+									</div>
+									<button
+										onClick={onBasicOpen}
+										aria-label="Post options"
+										className="rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800">
+										<FontAwesomeIcon icon={faEllipsis} />
+									</button>
 								</div>
-							</div>
-							<div className="">{emojishow && <EmojiPicker onEmojiClick={addEmoji} />}</div>
-							<div className="flex p-3 border-t border-b border-3 border-zinc-700 justify-between items-center">
-								<FontAwesomeIcon
-									onClick={openEmoji}
-									className="p-2 text-2xl text-white"
-									icon={faFaceSurprise}
-								/>
-								<textarea
-									className="bg-transparent w-full border-none rounded-2xl text-white  resize-y overflow-hidden focus:bg-slate-900"
-									type="text"
-									placeholder="Post your reply"
-									value={com} // Set the value of the textarea to the state variable
-									onChange={(e) => setCom(e.target.value)} // Update the state with the new value
-								/>
-								<button onClick={handleComment} className="text-gray-500 font-bold px-4 rounded-md">
-									Post
-								</button>
+
+								<div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
+									{(specificPost?.textmedia || poster?.textmedia) && (
+										<div className="flex gap-3 pb-4">
+											<Avatar
+												size="sm"
+												name={userData?.name || userData?.username}
+												src={userData?.propic?.url}
+												className="shrink-0"
+											/>
+											<p className="text-[15px] leading-relaxed">
+												<span className="font-semibold">{userData?.username}</span>{" "}
+												{specificPost?.textmedia || poster?.textmedia}
+											</p>
+										</div>
+									)}
+									{comments.length === 0 && (
+										<p className="py-8 text-center text-sm text-gray-500">
+											No comments yet. Start the conversation.
+										</p>
+									)}
+									{comments.length > 0 &&
+										comments?.map((comment) => (
+											<div key={comment._id} className="flex gap-3 py-2.5">
+												<Link
+													to={`/${comment?.username}`}
+													onClick={onClosePostModal}
+													className="shrink-0">
+													<Avatar size="sm" name={comment?.name} src={comment?.propic?.url} />
+												</Link>
+												<div className="min-w-0 flex-1">
+													<p className="text-[15px] leading-snug">
+														<Link
+															to={`/${comment?.username}`}
+															onClick={onClosePostModal}
+															className="font-semibold hover:underline">
+															{comment?.name}
+														</Link>{" "}
+														<span className="break-words">{comment?.content}</span>
+													</p>
+													<div className="mt-1 flex items-center gap-4 text-xs text-gray-500">
+														<span>{formatDate(comment?.createdAt)}</span>
+														<Popover placement="bottom-start">
+															<PopoverTrigger>
+																<button className="font-semibold hover:text-gray-900 dark:hover:text-white">
+																	Reply
+																</button>
+															</PopoverTrigger>
+															<PopoverContent className="!rounded-xl !border-gray-200 dark:!border-zinc-700 dark:!bg-zinc-900 p-3">
+																<PopoverArrow />
+																<PopoverCloseButton />
+																<textarea
+																	value={replyText}
+																	className="mt-4 w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-transparent p-2 text-sm outline-none focus:border-purple-400"
+																	rows={3}
+																	onChange={(e) => setReplyText(e.target.value)}
+																	placeholder={`Reply to @${comment?.username}`}
+																/>
+																<button
+																	onClick={() => ReplyComment(comment._id)}
+																	className="mt-2 self-end rounded-full bg-purple-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-purple-700">
+																	Reply
+																</button>
+															</PopoverContent>
+														</Popover>
+														<button
+															onClick={() => handleClick(comment._id)}
+															aria-label="Comment options"
+															className="hover:text-gray-900 dark:hover:text-white">
+															<FontAwesomeIcon icon={faEllipsis} />
+														</button>
+													</div>
+													{comment?.replies?.length > 0 && (
+														<div className="mt-2 space-y-2 border-l-2 border-gray-200 dark:border-zinc-800 pl-3">
+															{comment.replies.map((reply, index) => (
+																<p key={index} className="text-sm leading-snug">
+																	<Link
+																		to={`/${reply?.username}`}
+																		onClick={onClosePostModal}
+																		className="font-semibold hover:underline">
+																		{reply?.username}
+																	</Link>{" "}
+																	{reply?.replyText}
+																</p>
+															))}
+														</div>
+													)}
+												</div>
+											</div>
+										))}
+									<CommentDeleteModal
+										comments={comments}
+										setComment={setComment}
+										commentId={commentId}
+										containsPostId={containsPostId}
+										onClose={onAlertClose}
+										isOpen={isAlertOpen}
+									/>
+								</div>
+
+								<div className="border-t border-gray-200 dark:border-zinc-800">
+									<div className="flex items-center justify-between px-2 pt-1">
+										<button
+											onClick={() => handleLike(postId)}
+											aria-label={like ? "Unlike" : "Like"}
+											className={`flex items-center gap-2 rounded-full p-2 transition-colors hover:bg-red-50 dark:hover:bg-red-950 ${like ? "text-red-600" : "text-gray-700 dark:text-gray-300"}`}>
+											<FontAwesomeIcon icon={faHeart} className="text-[22px]" />
+											<span className="text-sm font-semibold tabular-nums">
+												{likeCount > 0 ? likeCount : ""}
+											</span>
+										</button>
+										<button
+											onClick={() => PostSave(postId)}
+											aria-label={savepost ? "Remove bookmark" : "Bookmark"}
+											className={`rounded-full p-2.5 hover:bg-purple-50 dark:hover:bg-purple-950 ${savepost ? "text-purple-600" : "text-gray-700 dark:text-gray-300"}`}>
+											{savepost ? (
+												<ImBookmark className="h-5 w-5" />
+											) : (
+												<GrBookmark className="h-5 w-5" />
+											)}
+										</button>
+									</div>
+									<div className="relative flex items-center gap-2 px-3 pb-3 pt-1">
+										{emojishow && (
+											<div className="absolute bottom-14 left-2 z-20">
+												<EmojiPicker onEmojiClick={addEmoji} />
+											</div>
+										)}
+										<button
+											onClick={openEmoji}
+											aria-label="Add emoji"
+											className="rounded-full p-1.5 text-gray-500 hover:text-purple-600">
+											<FontAwesomeIcon icon={faFaceSurprise} className="text-xl" />
+										</button>
+										<input
+											className="min-w-0 flex-1 rounded-full border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900 px-4 py-2 text-[15px] outline-none focus:border-purple-400"
+											type="text"
+											placeholder="Add a comment…"
+											value={com}
+											onChange={(e) => setCom(e.target.value)}
+											onKeyDown={(e) => e.key === "Enter" && com.trim() && handleComment()}
+										/>
+										<button
+											onClick={handleComment}
+											disabled={!com.trim()}
+											className="px-2 text-[15px] font-semibold text-purple-600 disabled:text-gray-400">
+											Post
+										</button>
+									</div>
+								</div>
 							</div>
 						</div>
 					</ModalBody>

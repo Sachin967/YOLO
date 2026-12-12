@@ -53,26 +53,25 @@ const Search = () => {
 	}, []);
 
 	return (
-		<div className="h-screen flex">
-			<div className="ml-20 w-[694px] relative md:w-[1110px] lg:w-[750px] min-h-screen max-h-full sm:w-[980px] lg:ml-[320px] sm:ml-[55px] bg-white dark:bg-black">
-				<div className="w-full border-b dark:border-gray-700 border-gray-500">
-					<h1 className="dark:text-white text-black font-bold text-2xl px-7 py-3">Search</h1>
+		<div className="flex justify-center gap-8 px-0 sm:px-4">
+			<section className="w-full max-w-[600px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+				<div className="sticky top-0 z-10 relative border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-black/90 backdrop-blur px-4 pt-3 pb-4">
+					<h1 className="mb-3 text-xl font-bold">Search</h1>
 					<input
 						value={search}
 						onChange={handleInputChange}
-						style={{ backgroundColor: "#363434" }}
 						type="text"
-						className="w-[700px] rounded-3xl pl-12 h-[52px] focus:outline-none focus:border-purple-500 mb-8 text-white mx-6  mt-3 placeholder-white" // Adjusted padding
+						className="w-full rounded-full border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-zinc-900 py-2.5 pl-11 pr-4 text-[15px] outline-none focus:border-purple-400"
 						placeholder="Search"
 					/>
 					<svg
 						aria-label="Search"
-						className="dark:text-white text-black absolute top-20 left-[35px]"
+						className="pointer-events-none absolute bottom-[26px] left-8 text-gray-500"
 						fill="currentColor"
-						height="24"
+						height="18"
 						role="img"
 						viewBox="0 0 24 24"
-						width="24">
+						width="18">
 						<title>Search</title>
 						<path
 							d="M19 10.5A8.5 8.5 0 1 1 10.5 2a8.5 8.5 0 0 1 8.5 8.5Z"
@@ -94,15 +93,15 @@ const Search = () => {
 					</svg>
 				</div>
 				{recentSearches.length > 0 && (
-					<div className="flex">
-						<h1 className="p-4 pl-7 text-lg font-semibold dark:text-white text-black">Recent</h1>
+					<div className="flex items-center px-4 pt-4 pb-1">
+						<h2 className="text-[17px] font-bold">Recent</h2>
 						<div className="ml-auto">
 							<h1
 								onClick={() => {
 									setUser([]);
 									setRecentSearches([]);
 								}}
-								className="text-base cursor-pointer font-semibold text-blue-700 pr-5 mt-5">
+								className="cursor-pointer text-sm font-semibold text-purple-600 hover:underline">
 								Clear All
 							</h1>
 						</div>
@@ -114,24 +113,24 @@ const Search = () => {
 							<div
 								key={u?._id}
 								onClick={() => handleUserClick(u)}
-								className="flex items-center space-x-4 mx-5 mt-3 pb-2 hover:rounded-xl hover:bg-zinc-800">
-								<Avatar className="pl-3" src={u?.propic?.url}></Avatar>
-								<div className="flex-1">
-									<h1 className="text-lg dark:text-white text-black font-semibold">{u?.name}</h1>
-									<h1 className="text-gray-500">{u?.username}</h1>
+								className="flex cursor-pointer items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-950">
+								<Avatar size="md" name={u?.name} src={u?.propic?.url}></Avatar>
+								<div className="min-w-0 flex-1 leading-tight">
+									<p className="truncate text-[15px] font-semibold">{u?.name}</p>
+									<p className="truncate text-sm text-gray-500">@{u?.username}</p>
 								</div>
 							</div>
 						))}
 					{user?.length === 0 && search !== "" && (
-						<div className="flex h-[400px] items-center justify-center">
-							<h1 className="text-gray-400 font-semibold">No matching results</h1>
+						<div className="px-6 py-16 text-center">
+							<p className="text-[15px] text-gray-500">No matching people</p>
 						</div>
 					)}
 					{user?.length === 0 && search === "" && (
 						<>
 							{recentSearches.length == 0 && (
-								<div className="flex items-center justify-center mt-5">
-									<h1 className="text-gray-400 font-semibold">No Recent Searches</h1>
+								<div className="px-6 py-16 text-center">
+									<p className="text-[15px] text-gray-500">Search for people by name or username.</p>
 								</div>
 							)}
 							<div>
@@ -140,17 +139,20 @@ const Search = () => {
 										<div
 											key={recentUser?._id}
 											onClick={() => handleUserClick(recentUser)}
-											className="flex items-center space-x-4 mx-5 p-2 hover:rounded-xl hover:bg-zinc-800 cursor-pointer">
-											<Avatar className="" src={recentUser?.propic?.url}></Avatar>
-											<div className="flex-1">
-												<h1 className="text-lg dark:text-white text-black font-semibold">
-													{recentUser?.name}
-												</h1>
-												<h1 className="text-gray-500">{recentUser?.username}</h1>
+											className="flex cursor-pointer items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-950">
+											<Avatar
+												size="md"
+												name={recentUser?.name}
+												src={recentUser?.propic?.url}></Avatar>
+											<div className="min-w-0 flex-1 leading-tight">
+												<p className="truncate text-[15px] font-semibold">{recentUser?.name}</p>
+												<p className="truncate text-sm text-gray-500">
+													@{recentUser?.username}
+												</p>
 											</div>
 											<button
 												onClick={(e) => RemoveUser(e, recentUser)}
-												className="cursor-alias dark:text-white text-black text-2xl pe-5">
+												className="rounded-full p-1.5 text-xl text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-900">
 												<MdClear />
 											</button>
 										</div>
@@ -160,7 +162,7 @@ const Search = () => {
 						</>
 					)}{" "}
 				</div>
-			</div>
+			</section>
 			<Suggesions notfollowers={notfollowers} />
 		</div>
 	);

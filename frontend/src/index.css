@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+	html {
+		font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+	body {
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	h1,
+	h2,
+	h3 {
+		letter-spacing: -0.01em;
+	}
+}
+
 .loader {
 	width: 16px;
 	height: 16px;
@@ -30,7 +48,8 @@
 	height: 56px;
 	display: block;
 	margin: auto;
-	background-image: linear-gradient(#fff 50px, transparent 0), linear-gradient(#fff 50px, transparent 0),
+	background-image:
+		linear-gradient(#fff 50px, transparent 0), linear-gradient(#fff 50px, transparent 0),
 		linear-gradient(#fff 50px, transparent 0), linear-gradient(#fff 50px, transparent 0),
 		radial-gradient(circle 14px, #fff 100%, transparent 0);
 	background-size:
@@ -61,7 +80,8 @@
 	left: -45px;
 	top: -10px;
 	background-repeat: no-repeat;
-	background-image: linear-gradient(#fff 64px, transparent 0), linear-gradient(#fff 66px, transparent 0),
+	background-image:
+		linear-gradient(#fff 64px, transparent 0), linear-gradient(#fff 66px, transparent 0),
 		radial-gradient(circle 4px, #fff 100%, transparent 0);
 	background-size:
 		40px 1px,

@@ -16,6 +16,7 @@ const expressApp = async (app, channel) => {
 	);
 
 	app.use(cookieParser());
+	if (process.env.LOCAL_UPLOADS === "true") app.use("/uploads", express.static("uploads"));
 	// app.use(inspectHeaders);
 	posts(app, channel);
 };

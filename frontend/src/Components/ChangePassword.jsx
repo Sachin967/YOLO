@@ -56,7 +56,7 @@ const ChangePassword = () => {
 			<div className="flex justify-center mt-5">
 				<h1 className="dark:text-white text-black font-bold text-2xl">Change your password</h1>
 			</div>
-			<div className="w-[650px]">
+			<div className="w-full max-w-[520px]">
 				<div className="flex flex-col justify-center mt-10">
 					<div className="mb-7 border-b border-gray-500 w-auto">
 						<input

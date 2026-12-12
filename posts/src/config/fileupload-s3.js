@@ -11,18 +11,28 @@ const s3 = new S3Client({
 	region: REGION
 });
 
-const upload = multer({
-	storage: multerS3({
-		s3: s3,
-		bucket: BUCKET_NAME,
-		contentType: multerS3.AUTO_CONTENT_TYPE,
-		metadata: function (req, file, cb) {
-			cb(null, { fieldName: file.fieldname });
-		},
-		key: function (req, file, cb) {
-			cb(null, `yolo${Date.now().toString()}`);
-		}
-	})
+// Local development fallback: set LOCAL_UPLOADS=true in .env.dev to save images
+// to posts/uploads (served at /uploads) instead of S3.
+const useLocal = process.env.LOCAL_UPLOADS === "true";
+const localStorage = multer.diskStorage({
+	destination: "uploads",
+	filename: (req, file, cb) => cb(null, `yolo${Date.now().toString()}${file.mimetype === "image/png" ? ".png" : ".jpg"}`)
 });
+
+const upload = useLocal
+	? multer({ storage: localStorage })
+	: multer({
+			storage: multerS3({
+				s3: s3,
+				bucket: BUCKET_NAME,
+				contentType: multerS3.AUTO_CONTENT_TYPE,
+				metadata: function (req, file, cb) {
+					cb(null, { fieldName: file.fieldname });
+				},
+				key: function (req, file, cb) {
+					cb(null, `yolo${Date.now().toString()}`);
+				}
+			})
+		});
 
 export { upload };

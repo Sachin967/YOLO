@@ -32,63 +32,55 @@ const Bookmark = () => {
 	};
 
 	return (
-		<div className="flex justify-end h-full">
-			<div className="ml-12 w-[694px] md:w-[1110px] lg:w-[750px] min-h-screen max-h-full sm:w-[980px]  sm:ml-[55px] bg-white dark:bg-black">
-				<h2 className="text-center dark:text-white text-black text-3xl font-bold">Saved Posts</h2>
-
-				<div className="p-4  border-b border-gray-700  dark:border-gray-700 max-w-[750px] ">
-					{savedpost?.map((post) => (
-						<div className="pt-5 pb-11  dark:bg-black bg-white  border-b border-gray-500">
-							<div className="flex justify-between items-start px-32">
-								<div className="flex justify-start">
-									<Link to={`/${post.userDetail.username}`}>
-										{" "}
-										<Avatar src={post?.userDetail?.propic?.url} name="Segun Adebayo" className="" />
-									</Link>
-
-									<Link className="pl-5" to={`/${post.userDetail.username}`}>
-										<Heading className="dark:text-white text-black mb-2" size="sm">
-											{post?.userDetail?.name}
-										</Heading>
-										<a className="text-gray-500">@{post.userDetail.username}</a>
-									</Link>
-								</div>
-
-								<div onClick={() => PostSave(post?._id)}>
-									<ImBookmark className="cursor-pointer scale-105 h-14 w-14 p-3 transition-transform text-blue-500" />
-								</div>
-								{/* <Link to={`/${post.userDetail.username}`}>
-									
-								</Link> */}
+		<div className="flex justify-center gap-8 px-0 sm:px-4">
+			<section className="w-full max-w-[600px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+				<h1 className="sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-black/90 backdrop-blur px-4 py-3 text-xl font-bold">
+					Bookmarks
+				</h1>
+				{savedpost?.map((post) => (
+					<article
+						key={post?._id}
+						className="flex gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-4">
+						<Link to={`/${post.userDetail.username}`} className="shrink-0">
+							<Avatar size="md" name={post?.userDetail?.name} src={post?.userDetail?.propic?.url} />
+						</Link>
+						<div className="min-w-0 flex-1">
+							<div className="flex items-start gap-2">
+								<Link to={`/${post.userDetail.username}`} className="min-w-0 flex-1 leading-tight">
+									<span className="truncate text-[15px] font-semibold hover:underline">
+										{post?.userDetail?.name}
+									</span>{" "}
+									<span className="truncate text-[15px] text-gray-500">
+										@{post.userDetail.username}
+									</span>
+								</Link>
+								<button
+									onClick={() => PostSave(post?._id)}
+									aria-label="Remove bookmark"
+									className="rounded-full p-2 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950">
+									<ImBookmark className="h-4 w-4" />
+								</button>
 							</div>
-							<Text className="dark:text-white px-32 text-black mt-2">{post?.textmedia}</Text>
-							<Flex className="flex justify-center pt-5">
-								{post?.media && (
-									<Image
-										// onClick={handleClick}
-										className="rounded-3xl w-[480px] h-[600px]"
-										objectFit="cover"
-										src={post?.media}
-										alt="Chakra UI"
-									/>
-								)}
-							</Flex>
+							{post?.textmedia && <p className="mt-1 text-[15px] leading-relaxed">{post?.textmedia}</p>}
+							{post?.media && (
+								<img
+									className="mt-3 w-full max-h-[560px] rounded-2xl border border-gray-200 dark:border-gray-800 object-cover"
+									src={post?.media}
+									alt={post?.textmedia || "Saved post"}
+								/>
+							)}
 						</div>
-					))}
-					{savedpost.length < 1 && (
-						<>
-							<div className="m-48 min-h-screen">
-								<h1 className="text-center text-4xl font-semibold dark:text-white text-black">
-									Save posts for later{" "}
-								</h1>
-								<p className="text-center text-xl p-5  font-thin dark:text-white text-black">
-									Bookmark posts to easily find them again in the future.
-								</p>
-							</div>
-						</>
-					)}
-				</div>
-			</div>
+					</article>
+				))}
+				{savedpost.length < 1 && (
+					<div className="px-6 py-20 text-center">
+						<h2 className="text-2xl font-bold">Save posts for later</h2>
+						<p className="mt-2 text-[15px] text-gray-500">
+							Bookmark posts to easily find them again in the future.
+						</p>
+					</div>
+				)}
+			</section>
 			<Suggesions notfollowers={notfollowers} />
 		</div>
 	);

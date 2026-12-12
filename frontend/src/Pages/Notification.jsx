@@ -161,27 +161,29 @@ const Notification = () => {
 	const renderNotification = (not) => {
 		return (
 			<>
-				<div className="flex p-4 sm:w-full w-auto items-center" key={not._id}>
+				<div
+					className="flex items-center gap-3 overflow-hidden px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950"
+					key={not._id}>
 					{not?.notificationType === "like" && (
 						<>
 							<FontAwesomeIcon
-								className="sm:text-4xl text-2xl sm:me-10 me-2"
+								className="w-5 shrink-0 text-lg"
 								icon={faHeart}
 								style={{ color: "#ff3040" }}
 							/>
 							<Link to={`/${not?.userDetail?.username}`}>
-								<Avatar size={"md"} className="me-3" src={not?.userDetail?.propic?.url} />
+								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
 							</Link>
-							<Link to={`/${not?.userDetail?.username}`}>
+							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
-								<h2 className="sm:text-lg text-sm sm:me-5 me-2 dark:text-white text-black cursor-pointer">
-									<span className="text-blue-400 me-3">@{not?.userDetail?.username}</span> just liked
-									your post
+								<h2 className="text-[15px] leading-snug break-words">
+									<span className="font-semibold">@{not?.userDetail?.username}</span> just liked your
+									post
 								</h2>
 							</Link>
 							<img
 								onClick={() => handleImageClick(not?.entityID)}
-								className="cursor-pointer w-12 h-15 mr-2 sm:mr-5"
+								className="h-11 w-11 shrink-0 cursor-pointer rounded-md object-cover"
 								src={not?.Postimage}
 								alt=""
 							/>{" "}
@@ -201,42 +203,50 @@ const Notification = () => {
 					)}
 					{not?.notificationType === "follow" && (
 						<>
-							<FontAwesomeIcon className="text-4xl me-10" icon={faUser} style={{ color: "#1d9bf0" }} />
+							<FontAwesomeIcon
+								className="w-5 shrink-0 text-lg"
+								icon={faUser}
+								style={{ color: "#1d9bf0" }}
+							/>
 							<Link to={`/${not?.userDetail?.username}`}>
 								{" "}
-								<Avatar size={"md"} className="me-3" src={not?.userDetail?.propic?.url} />
+								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
 							</Link>
-							<Link to={`/${not?.userDetail?.username}`}>
+							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
-								<h2 className="text-lg me-5 dark:text-white text-black">
-									<span className="text-blue-400 me-3">@{not?.userDetail?.username}</span>
-									started following you
+								<h2 className="text-[15px] leading-snug break-words">
+									<span className="font-semibold">@{not?.userDetail?.username}</span> started
+									following you
 								</h2>
 							</Link>
 						</>
 					)}
 					{not?.notificationType === "request" && (
 						<>
-							<FontAwesomeIcon className="text-4xl me-10" icon={faUser} style={{ color: "#1d9bf0" }} />
+							<FontAwesomeIcon
+								className="w-5 shrink-0 text-lg"
+								icon={faUser}
+								style={{ color: "#1d9bf0" }}
+							/>
 							<Link to={`/${not?.userDetail?.username}`}>
 								{" "}
-								<Avatar size={"md"} className="me-3" src={not?.userDetail?.propic?.url} />
+								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
 							</Link>
-							<Link to={`/${not?.userDetail?.username}`}>
+							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
-								<h2 className="text-lg me-5 dark:text-white text-black">
-									<span className="text-blue-400 me-3">@{not?.userDetail?.username}</span>
-									requested to follow you
+								<h2 className="text-[15px] leading-snug break-words">
+									<span className="font-semibold">@{not?.userDetail?.username}</span> requested to
+									follow you
 								</h2>
 							</Link>
 							<button
 								onClick={() => handleConfirm(not)}
-								className=" ms-2 bg-blue-700 p-2 mr-3 rounded-lg dark:text-white text-black">
+								className="ml-auto rounded-full bg-gray-900 px-4 py-1.5 text-sm font-semibold text-white dark:bg-white dark:text-black">
 								Confirm
 							</button>
 							<button
 								onClick={() => handleDelete(not)}
-								className="bg-gray-700 p-2 rounded-lg  dark:text-white text-black">
+								className="rounded-full border border-gray-300 dark:border-gray-700 px-4 py-1.5 text-sm font-semibold">
 								Delete
 							</button>
 						</>
@@ -244,24 +254,24 @@ const Notification = () => {
 					{not?.notificationType === "comment" && (
 						<>
 							<FontAwesomeIcon
-								className="text-4xl me-10"
+								className="w-5 shrink-0 text-lg"
 								icon={faCommentAlt}
 								style={{ color: "#1d9bf0" }}
 							/>
 							<Link to={`/${not?.userDetail?.username}`}>
 								{" "}
-								<Avatar size={"md"} className="me-5" src={not?.userDetail?.propic?.url} />
+								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
 							</Link>
-							<Link to={`/${not?.userDetail?.username}`}>
+							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
-								<h2 className="text-lg me-5 dark:text-white text-black">
-									<span className="text-blue-400 me-3">@{not?.userDetail?.username}</span>
-									commented on your post
+								<h2 className="text-[15px] leading-snug break-words">
+									<span className="font-semibold">@{not?.userDetail?.username}</span> commented on
+									your post
 								</h2>
 							</Link>
 							<img
 								onClick={() => handleImageClick(not?.entityID)}
-								className="w-12 mr-5"
+								className="h-11 w-11 shrink-0 rounded-md object-cover"
 								src={not?.Postimage}
 								alt=""
 							/>
@@ -281,24 +291,26 @@ const Notification = () => {
 						</>
 					)}
 
-					<p className="text-sm text-gray-300 ms-3">{timeAgo(not.createdAt)}</p>
+					<p className="hidden xs:block shrink-0 whitespace-nowrap text-right text-sm text-gray-500">
+						{timeAgo(not.createdAt)}
+					</p>
 				</div>
 			</>
 		);
 	};
 	return (
 		<>
-			<div className="flex h-full">
-				<div className="ml-20 w-[694px] md:w-[1110px] lg:w-[750px] min-h-screen max-h-full sm:w-[980px] lg:ml-[320px] sm:ml-[55px] bg-white dark:bg-black">
-					<div className="p-4  max-w-[750px] ">
-						<h2 className="text-center font-sans font-bold text-3xl dark:text-white text-black">
+			<div className="flex justify-center gap-8 px-0 sm:px-4">
+				<section className="w-full max-w-[600px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+					<div>
+						<h1 className="sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-black/90 backdrop-blur px-4 py-3 text-xl font-bold">
 							Notifications
-						</h2>
+						</h1>
 						{loading && (
 							<div role="status" className="relative">
 								<svg
 									aria-hidden="true"
-									className="inline w-20 h-20 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600 absolute top-60 left-80"
+									className="mx-auto my-16 block h-10 w-10 animate-spin fill-purple-600 text-gray-200 dark:text-gray-700"
 									viewBox="0 0 100 101"
 									fill="none"
 									xmlns="http://www.w3.org/2000/svg">
@@ -316,16 +328,19 @@ const Notification = () => {
 						)}
 						{!loading && notify.length < 1 && (
 							<>
-								<div className="flex justify-center h-full mt-60 font-poppins ">
-									<h1 className="dark:text-white text-black text-3xl">No Notifications to show</h1>
+								<div className="px-6 py-20 text-center">
+									<h2 className="text-xl font-bold">No notifications yet</h2>
+									<p className="mt-1 text-[15px] text-gray-500">
+										Likes, comments and new followers will show up here.
+									</p>
 								</div>
 							</>
 						)}
 
 						{todayNotifications.length > 0 && (
 							<>
-								<div className="border-gray-600 border-b">
-									<p className="text-xl my-2 font-semibold dark:text-white text-black">Today</p>
+								<div className="border-b border-gray-200 dark:border-gray-800">
+									<p className="px-4 pt-4 pb-1 text-[15px] font-bold">Today</p>
 									{todayNotifications.map(
 										(not) => renderNotification(not) // Function to render individual notification
 									)}
@@ -335,8 +350,8 @@ const Notification = () => {
 
 						{thisWeekNotifications.length > 0 && (
 							<>
-								<div className=" border-b border-gray-600">
-									<p className="text-xl my-4  font-semibold dark:text-white text-black">This Week</p>
+								<div className="border-b border-gray-200 dark:border-gray-800">
+									<p className="px-4 pt-4 pb-1 text-[15px] font-bold">This Week</p>
 									{thisWeekNotifications.map(
 										(not) => renderNotification(not) // Function to render individual notification
 									)}
@@ -346,8 +361,8 @@ const Notification = () => {
 
 						{thisMonthNotification.length > 0 && (
 							<>
-								<div className="border-gray-600 border-b">
-									<p className="text-xl my-4 font-semibold dark:text-white text-black">This Month</p>
+								<div className="border-b border-gray-200 dark:border-gray-800">
+									<p className="px-4 pt-4 pb-1 text-[15px] font-bold">This Month</p>
 									{thisMonthNotification.map(
 										(not) => renderNotification(not) // Function to render individual notification
 									)}
@@ -357,8 +372,8 @@ const Notification = () => {
 
 						{earlierNotification.length > 0 && (
 							<>
-								<div className="border-gray-600 border-b">
-									<p className="text-xl my-4 font-semibold dark:text-white text-black">Earlier</p>
+								<div className="border-b border-gray-200 dark:border-gray-800">
+									<p className="px-4 pt-4 pb-1 text-[15px] font-bold">Earlier</p>
 									{earlierNotification.map(
 										(not) => renderNotification(not) // Function to render individual notification
 									)}
@@ -366,7 +381,7 @@ const Notification = () => {
 							</>
 						)}
 					</div>
-				</div>
+				</section>
 				<Suggesions notfollowers={notfollowers} />
 			</div>
 		</>

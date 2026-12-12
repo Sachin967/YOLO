@@ -12,7 +12,7 @@ export const posts = (app, channel) => {
 	RPCObserver("POST_RPC", service);
 
 	router.post("/addpost", UserAuth, upload.single("media"), async (req, res, next) => {
-		const media = req.file.location;
+		const media = req.file.location || `http://localhost:${process.env.PORT?.trim() || 7000}/uploads/${req.file.filename}`;
 		const { userId, location, privacy, textmedia } = req.body;
 		try {
 			const response = await service.AddPost({ userId, location, textmedia, privacy, media });

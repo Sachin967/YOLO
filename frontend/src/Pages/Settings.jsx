@@ -13,28 +13,29 @@ const Settings = () => {
 	const isDeactivateAccount = location.pathname.endsWith("/deactivate-account");
 
 	return (
-		<div className="flex">
-			<div className="ml-80 w-[430px] h-screen border-r flex flex-col dark:bg-black">
-				<h1 className="text-2xl dark:text-white text-black font-bold p-3">Settings</h1>
-				<div className="flex mt-3 flex-col w-full">
-					<Link
-						to="/settings/change-password"
-						className="mb-2 p-5 text-left dark:text-white text-black text-xl hover:bg-zinc-200 dark:hover:bg-zinc-800">
-						Change Password
-					</Link>
-					<Link
-						to="/settings/account-privacy"
-						className="mb-2 text-left p-5 dark:text-white text-black text-xl hover:bg-zinc-200 dark:hover:bg-zinc-800">
-						Account Privacy
-					</Link>
-					<Link
-						to="/settings/deactivate-account"
-						className="mb-2 text-left p-5 dark:text-white text-black text-xl hover:bg-zinc-200 dark:hover:bg-zinc-800">
-						Deactivate your account
-					</Link>
+		<div className="flex min-h-screen flex-col md:flex-row">
+			<nav className="w-full md:w-[320px] shrink-0 border-b md:border-b-0 md:border-r border-gray-200 dark:border-gray-800">
+				<h1 className="px-4 pt-4 pb-2 text-xl font-bold">Settings</h1>
+				<div className="flex md:flex-col overflow-x-auto">
+					{[
+						["/settings/change-password", "Change password", isChangePassword],
+						["/settings/account-privacy", "Account privacy", isAccountPrivacy],
+						["/settings/deactivate-account", "Deactivate account", isDeactivateAccount]
+					].map(([to, label, active]) => (
+						<Link
+							key={to}
+							to={to}
+							className={`whitespace-nowrap px-4 py-3 text-[15px] hover:bg-gray-50 dark:hover:bg-gray-950 ${
+								active
+									? "font-semibold border-b-2 md:border-b-0 md:border-r-2 border-purple-600"
+									: "text-gray-600 dark:text-gray-400"
+							}`}>
+							{label}
+						</Link>
+					))}
 				</div>
-			</div>
-			<div className="flex-grow  dark:bg-black">
+			</nav>
+			<div className="min-w-0 flex-1 p-4 sm:p-6">
 				{isChangePassword && <ChangePassword />}
 				{isAccountPrivacy && <AccountPrivacy />}
 				{isDeactivateAccount && <DeactivateAccount />}

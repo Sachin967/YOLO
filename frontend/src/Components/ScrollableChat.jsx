@@ -45,7 +45,7 @@ const ScrollableChat = ({ messages, user }) => {
 					const sender = user.find((u) => u._id === message.senderId); // Find the user who sent the message
 					const isSharedPost = typeof message.content === "object";
 					return (
-						<div className="flex justify-end" key={index}>
+						<div className={`flex ${isSentByCurrentUser ? "justify-end" : "justify-start"}`} key={index}>
 							{message.chatId.isGroupChat ? (
 								<>
 									{" "}
@@ -53,7 +53,7 @@ const ScrollableChat = ({ messages, user }) => {
 										<div className="">
 											{isSharedPost ? (
 												<>
-													<div className="relative mr-3 w-[300px] h-[350px]">
+													<div className="relative mb-2 w-[min(70vw,280px)]">
 														<img
 															onClick={onOpenPostModal}
 															className="rounded-xl"
@@ -91,7 +91,7 @@ const ScrollableChat = ({ messages, user }) => {
 											) : (
 												<>
 													{" "}
-													<p className=" px-4 py-2 bg-purple-500 mr-3 text-black dark:text-white rounded-3xl mb-2 min-w-max max-w-[100px] break-words">
+													<p className="mb-1.5 max-w-[min(75vw,420px)] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-purple-600 px-4 py-2 text-[15px] leading-snug text-white">
 														{message?.content}
 													</p>
 												</>
@@ -102,15 +102,15 @@ const ScrollableChat = ({ messages, user }) => {
 									{!isSentByCurrentUser && sender && (
 										<div className="flex items-start">
 											<Avatar
-												size={"md"}
-												className="mb-2 mr-1"
+												size={"sm"}
+												className="mb-1.5 mr-2"
 												src={
 													sender?.propic?.url || "https://www.example.com/default-avatar.png"
 												}
 											/>
 											{isSharedPost ? (
 												<>
-													<div className="relative w-[300px] mr-[300px] h-[350px]">
+													<div className="relative mb-2 w-[min(70vw,280px)]">
 														<img
 															onClick={onOpenPostModal}
 															className="rounded-xl"
@@ -147,7 +147,7 @@ const ScrollableChat = ({ messages, user }) => {
 												</>
 											) : (
 												<>
-													<p className="text-black dark:text-white mr-[540px] bg-zinc-400 dark:bg-zinc-700 px-4 py-2 rounded-3xl mb-2 min-w-min max-w-[300px] whitespace-normal break-words">
+													<p className="mb-1.5 max-w-[min(70vw,420px)] whitespace-pre-wrap break-words rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2 text-[15px] leading-snug text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
 														{message.content}
 													</p>
 												</>
@@ -171,7 +171,7 @@ const ScrollableChat = ({ messages, user }) => {
 												</>
 											) : (
 												<>
-													<div className="relative mr-3 w-[300px] h-[350px]">
+													<div className="relative mb-2 w-[min(70vw,280px)]">
 														<img
 															onClick={onOpenPostModal}
 															className="rounded-xl"
@@ -210,7 +210,7 @@ const ScrollableChat = ({ messages, user }) => {
 										) : (
 											<>
 												{" "}
-												<p className="mr-3 dark:text-white text-black bg-purple-500 px-4 py-2 rounded-3xl mb-2 min-w-min max-w-[300px] whitespace-normal break-words">
+												<p className="mb-1.5 max-w-[min(75vw,420px)] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-purple-600 px-4 py-2 text-[15px] leading-snug text-white">
 													{message.content}
 												</p>
 											</>
@@ -219,8 +219,8 @@ const ScrollableChat = ({ messages, user }) => {
 										<div className="w-full flex">
 											<>
 												<Avatar
-													size={"md"}
-													className="mb-2 mr-1"
+													size={"sm"}
+													className="mb-1.5 mr-2 self-end"
 													src={
 														sender?.propic?.url ||
 														"https://www.google.com/imgres?imgurl=https%3A%2F%2Fgogaffl-public.s3-us-west-2.amazonaws.com%2Fdefault-pro-pic.jpg&tbnid=-oHlEZz7pbEn2M&vet=12ahUKEwiolfue85-DAxVCSmwGHdJ2BjUQMygDegQIARA5..i&imgrefurl=https%3A%2F%2Fwww.gogaffl.com%2Ftrips%2Fa-trip-around-the-uk&docid=tv5tsAVDNWnqZM&w=1000&h=1000&itg=1&q=default%20propic&ved=2ahUKEwiolfue85-DAxVCSmwGHdJ2BjUQMygDegQIARA5"
@@ -230,8 +230,8 @@ const ScrollableChat = ({ messages, user }) => {
 													message?.content?.video ? (
 														<>
 															{" "}
-															<div className="dark:text-white text-black mr-[500px] py-2 px-4 bg-zinc-400 dark:bg-zinc-700 rounded-3xl mb-2 ">
-																<p className="font-bold w-[100px]">Video Call</p>
+															<div className="mb-1.5 rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2 text-[15px] dark:bg-zinc-800">
+																<p className="font-semibold">Video call</p>
 																<button onClick={() => Navigate(message.content.link)}>
 																	Join
 																</button>
@@ -239,7 +239,7 @@ const ScrollableChat = ({ messages, user }) => {
 														</>
 													) : (
 														<>
-															<div className="relative mr-[340px] w-[300px] h-[350px]">
+															<div className="relative mb-2 w-[min(70vw,280px)]">
 																<img
 																	onClick={onOpenPostModal}
 																	className="rounded-xl"
@@ -282,7 +282,7 @@ const ScrollableChat = ({ messages, user }) => {
 												) : (
 													<>
 														{" "}
-														<p className=" px-4 py-2 dark:bg-zinc-700 bg-zinc-400 text-black dark:text-white  rounded-3xl mb-2 min-w-max max-w-[100px] break-words">
+														<p className="mb-1.5 max-w-[min(70vw,420px)] whitespace-pre-wrap break-words rounded-2xl rounded-bl-md bg-gray-100 px-4 py-2 text-[15px] leading-snug text-gray-900 dark:bg-zinc-800 dark:text-gray-100">
 															{message?.content}
 														</p>
 													</>

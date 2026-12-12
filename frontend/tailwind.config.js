@@ -12,7 +12,8 @@ export default {
 				dimBlue: "rgba(9, 151, 124, 0.1)"
 			},
 			fontFamily: {
-				poppins: ["Poppins", "sans-serif"]
+				sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+				poppins: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
 			}
 		},
 		screens: {

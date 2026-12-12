@@ -17,11 +17,9 @@ const reportUser = [
 	{ value: 3, label: "It maybe under the age of 13" }
 ];
 
-export const MESSENDPOINT = "https://yolo.sachinms.fyi/messaging";
-// export const MESSENDPOINT = "http://localhost:8000/messaging";
+export const MESSENDPOINT = import.meta.env.VITE_MESSAGING_SOCKET_URL || "http://localhost:8000/messaging";
 
-// export const NOTENDPOINT = "http://localhost:9000/notification";
-export const NOTENDPOINT = "https://yolo.sachinms.fyi/notification";
+export const NOTENDPOINT = import.meta.env.VITE_NOTIFICATION_SOCKET_URL || "http://localhost:9000/notification";
 
 export const dayOptions = Array.from({ length: 31 }, (_, i) => i + 1);
 
@@ -47,17 +45,12 @@ export const yearOptions = Array.from({ length: currentYear - 1930 + 1 }, (_, i)
 
 export { reportingReasons, reportUser };
 
-const USER_SERVICE = "https://yolo.sachinms.fyi/api/users";
-const POST_SERVICE = "https://yolo.sachinms.fyi/api/posts";
-const MESSAGE_SERVICE = "https://yolo.sachinms.fyi/api/messaging";
-const NOTIFICATION_SERVICE = "https://yolo.sachinms.fyi/api/notification";
-const ADMIN_SERVICE = "https://yolo.sachinms.fyi/api/admin";
+// Service URLs come from Vite env vars (see frontend/.env.example); defaults are for local development.
+const env = import.meta.env;
+const USER_SERVICE = env.VITE_USER_SERVICE_URL || "http://localhost:7100/api/users";
+const POST_SERVICE = env.VITE_POST_SERVICE_URL || "http://localhost:7000/api/posts";
+const MESSAGE_SERVICE = env.VITE_MESSAGE_SERVICE_URL || "http://localhost:8000/api/messaging";
+const NOTIFICATION_SERVICE = env.VITE_NOTIFICATION_SERVICE_URL || "http://localhost:9000/api/notification";
+const ADMIN_SERVICE = env.VITE_ADMIN_SERVICE_URL || "http://localhost:7300/api/admin";
 const MAPBOX = "https://api.mapbox.com/geocoding/v5/mapbox.places";
-
-// const USER_SERVICE = "http://localhost:7100/api/users";
-// const POST_SERVICE = "http://localhost:7000/api/posts";
-// const MESSAGE_SERVICE = "http://localhost:8000/api/messaging";
-// const NOTIFICATION_SERVICE = "http://localhost:9000/api/notification";
-// const ADMIN_SERVICE = "http://localhost:7300/api/admin";
-// const MAPBOX = "https://api.mapbox.com/geocoding/v5/mapbox.places";
 export { USER_SERVICE, POST_SERVICE, MESSAGE_SERVICE, NOTIFICATION_SERVICE, ADMIN_SERVICE, MAPBOX };

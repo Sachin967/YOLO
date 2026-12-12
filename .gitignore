@@ -3,3 +3,8 @@ node_modules
 # Contentlayer
 .contentlayer
 
+# Logs
+*.log
+
+# Local image uploads (LOCAL_UPLOADS=true)
+posts/uploads/
