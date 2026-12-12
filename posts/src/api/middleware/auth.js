@@ -8,7 +8,9 @@ export const UserAuth = async (req, res, next) => {
 	const decoded = await jwt.verify(refreshToken, REFRESH_SECRET);
 	if (isAuthorized) {
 		// const isBlocked = await axios.get(`http://localhost:7100/api/users/checkisblocked/${decoded._id}`);
-		const isBlocked = await axios.get(`https://yolo.sachinms.fyi/api/users/checkisblocked/${decoded._id}`);
+		const isBlocked = await axios.get(
+			`${process.env.USER_SERVICE_URL || "http://localhost:7100/api/users"}/checkisblocked/${decoded._id}`
+		);
 		if (isBlocked.data === false) {
 			return next();
 		} else {
@@ -23,7 +25,9 @@ export const UserAuth = async (req, res, next) => {
 			_id: req.user._id
 		};
 		// const generatetoken = await axios.post(`http://localhost:7100/api/users/generatetoken`, { newPayload });
-		const generatetoken = await axios.post(`https://yolo.sachinms.fyi/api/users/generatetoken`, { newPayload });
+		const generatetoken = await axios.post(`${process.env.USER_SERVICE_URL || "http://localhost:7100/api/users"}/generatetoken`, {
+			newPayload
+		});
 		if (generatetoken.data) {
 			return next();
 		}
