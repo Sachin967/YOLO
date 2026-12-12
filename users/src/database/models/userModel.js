@@ -48,6 +48,16 @@ const UserSchema = new mongoose.Schema(
 	{ timestamps: true }
 );
 
+// Never send credentials or OTPs to clients: strip them whenever a user is serialized to JSON.
+UserSchema.set("toJSON", {
+	transform: (_doc, ret) => {
+		delete ret.password;
+		delete ret.salt;
+		delete ret.Otp;
+		return ret;
+	}
+});
+
 const User = mongoose.model("user", UserSchema);
 
 export default User;
