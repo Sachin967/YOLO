@@ -45,7 +45,7 @@ const AccountPrivacy = ({}) => {
 			<div className="flex justify-center  mt-20">
 				<h1 className=" dark:text-white text-black font-bold text-2xl">Account privacy</h1>
 			</div>
-			<div className="w-[550px] ml-20">
+			<div className="w-full max-w-[520px]">
 				<div className="flex items-center mt-16">
 					<h1 className="dark:text-white text-black text-lg ">Private Account</h1>
 					<Switch className="ml-80" size="lg" isChecked={isChecked} onChange={handleSwitchChange} />

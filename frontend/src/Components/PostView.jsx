@@ -58,96 +58,58 @@ const PostView = ({ post, ShowPosts, fetchData }) => {
 	const handleClick = () => {
 		onOpenPostModal();
 	};
+	const iconBtn = "flex items-center gap-1.5 rounded-full p-2 transition-colors";
 	return (
 		<>
-			<div
-				key={post._id}
-				className="pl-[72px]  border-b border-gray-700 sm:ml-80 lg:ml-0 dark:border-gray-700 max-w-[750px] ">
-				<div className="flex items-center justify-center h-[550px]  sm:h-[750px]  rounded bg-white dark:bg-black ">
-					<Flex className="flex-0 sm:flex-1" gap="4" alignItems="center" flexWrap="wrap">
-						<Link className="h-1 sm:h-[720px]" to={`/${username}`}>
-							{" "}
-							<Avatar src={propic?.url} name="Segun Adebayo" className="mb-[450px] " />
+			<article className="flex gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-4">
+				<Link to={`/${username}`} className="shrink-0">
+					<Avatar size="md" src={propic?.url} name={name} />
+				</Link>
+				<div className="min-w-0 flex-1">
+					<div className="flex items-baseline gap-1.5 min-w-0">
+						<Link to={`/${username}`} className="truncate text-[15px] font-semibold hover:underline">
+							{name}
 						</Link>
-						<Box>
-							<div className="flex mb-1">
-								<Link to={`/${username}`}>
-									<Heading className="dark:text-white text-black" size="md">
-										{name}
-									</Heading>
-								</Link>
-
-								<Link to={`/${username}`}>
-									<h1 className="text-gray-500  ms-2">@{username}</h1>
-								</Link>
-							</div>
-							<Text className="dark:text-white text-black font-semibold mb-1 max-w-60">{textmedia}</Text>
-							{media && (
-								<Image
-									onClick={handleClick}
-									className="rounded-3xl w-full object-cover h-[375px] sm:w-[480px] sm:h-[600px]"
-									objectFit="cover"
-									src={media}
-									alt="Chakra UI"
-								/>
-							)}
-							<div className="flex justify-between w-full">
-								<div
-									className="cursor-pointer"
-									style={{ position: "relative" }}
-									onClick={() => likeFunction(_id)}>
-									{like ? (
-										<FontAwesomeIcon
-											className="text-red-700 scale-125 text-3xl transition-transform p-4"
-											icon={faHeart}
-										/>
-									) : (
-										<CiHeart className="dark:text-white text-black h-16 w-16 transition-transform p-3 " />
-									)}
-									<div className="absolute bottom-5 left-[60px]">
-										{likeCount > 0 && (
-											<span
-												className={`text-base transition-transform font-semibold ${
-													like ? "text-red-700" : "dark:text-white text-black"
-												}`}>
-												{likeCount || likes.length}
-											</span>
-										)}
-									</div>
-								</div>
-								<div>
-									<button onClick={handleCommentClick}>
-										<FontAwesomeIcon
-											className="text-3xl p-4 dark:text-white   hover:text-blue-700"
-											icon={faComment}
-										/>
-										<div className="relative bottom-11 left-[40px]">
-											<span
-												className={`text-base transition-transform font-semibold dark:text-white text-black`}>
-												{comments?.length > 0 && comments?.length}
-											</span>
-										</div>
-									</button>
-								</div>
-								<div className="cursor-pointer p-4 dark:text-white text-black " onClick={onShareOpen}>
-									<FontAwesomeIcon icon={faArrowUpFromBracket} className="text-3xl" />
-									<ShareModal post={post} isOpen={isShareOpen} onClose={onShareClose} />
-								</div>
-								<div onClick={() => PostSave(_id)} className="inline-block">
-									{savepost ? (
-										<ImBookmark
-											icon={faBookmark}
-											className="cursor-pointer scale-105 h-14 w-14 p-3 transition-transform text-blue-500"
-										/>
-									) : (
-										<GrBookmark className="cursor-pointer h-14 w-14 p-3 transition-transform dark:text-white text-black " />
-									)}
-								</div>
-							</div>
-						</Box>
-					</Flex>
+						<Link to={`/${username}`} className="truncate text-[15px] text-gray-500">
+							@{username}
+						</Link>
+						{post?.location && (
+							<span className="hidden xs:inline truncate text-sm text-gray-500">· {post.location}</span>
+						)}
+					</div>
+					{textmedia && (
+						<p className="mt-1 whitespace-pre-line break-words text-[15px] leading-relaxed">{textmedia}</p>
+					)}
+					{media && (
+						<img
+							onClick={handleClick}
+							src={media}
+							alt={textmedia || `Post by ${name}`}
+							className="mt-3 w-full max-h-[560px] cursor-pointer rounded-2xl border border-gray-200 dark:border-gray-800 object-cover"
+						/>
+					)}
+					<div className="mt-2 -ml-2 flex max-w-[420px] items-center justify-between text-gray-600 dark:text-gray-400">
+						<button
+							onClick={() => likeFunction(_id)}
+							aria-label={like ? "Unlike" : "Like"}
+							className={`${iconBtn} hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950 ${like ? "text-red-600" : ""}`}>
+							{like ? <FontAwesomeIcon icon={faHeart} className="text-[20px]" /> : <CiHeart className="text-[24px]" />}
+							<span className="text-sm tabular-nums">{likeCount ?? likes?.length ?? 0}</span>
+						</button>
+						<button onClick={handleCommentClick} aria-label="Comments" className={`${iconBtn} hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950`}>
+							<FontAwesomeIcon icon={faComment} className="text-[19px]" />
+							<span className="text-sm tabular-nums">{comments?.length || 0}</span>
+						</button>
+						<button onClick={onShareOpen} aria-label="Share" className={`${iconBtn} hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-950`}>
+							<FontAwesomeIcon icon={faArrowUpFromBracket} className="text-[18px]" />
+						</button>
+						<button onClick={() => PostSave(_id)} aria-label={savepost ? "Remove bookmark" : "Bookmark"} className={`${iconBtn} hover:bg-purple-50 hover:text-purple-600 dark:hover:bg-purple-950 ${savepost ? "text-purple-600" : ""}`}>
+							{savepost ? <ImBookmark className="text-[18px]" /> : <GrBookmark className="text-[18px]" />}
+						</button>
+					</div>
 				</div>
-			</div>
+				<ShareModal post={post} isOpen={isShareOpen} onClose={onShareClose} />
+			</article>
 
 			<CommentModal
 				fetchData={fetchData}

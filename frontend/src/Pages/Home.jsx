@@ -73,25 +73,24 @@ const Home = () => {
 	};
 
 	return (
-		<>
-			<div className="dark:bg-black bg-white max-h-full min-h-screen">
+		<div className="flex justify-center gap-8 px-0 sm:px-4">
+			<section className="w-full max-w-[600px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+				<h1 className="sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-black/90 backdrop-blur px-4 py-3 text-xl font-bold">
+					Home
+				</h1>
 				{loading && <span className="loaders"></span>}
-				<div className="flex h-full">
-					<div className="ml-[70px] w-[380px]  md:w-[1110px] lg:w-[750px] sm:w-[980px] lg:ml-[320px] sm:ml-[55px] dark:bg-black bg-white">
-						{postsData.map((post) => (
-							<PostView post={post} fetchData={fetchData} ShowPosts={ShowPosts} />
-						))}
-					</div>
-					<Suggesions />
-				</div>
+				{postsData.map((post) => (
+					<PostView key={post._id} post={post} fetchData={fetchData} ShowPosts={ShowPosts} />
+				))}
 				<InfiniteScroll
-					dataLength={postsData.length} // This is important field to render the next data
+					dataLength={postsData.length}
 					next={fetchData}
 					hasMore={true}
-					loader={<h4>Loading...</h4>}
+					loader={<p className="py-6 text-center text-sm text-gray-500">Loading…</p>}
 				/>
-			</div>
-		</>
+			</section>
+			<Suggesions />
+		</div>
 	);
 };
 export default Home;

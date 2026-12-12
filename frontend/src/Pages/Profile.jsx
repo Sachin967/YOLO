@@ -105,61 +105,42 @@ const Profile = () => {
 	};
 	return (
 		<>
-			<div className="dark:bg-black bg-white max-h-full min-h-screen">
-				<div className=" md:w-[1110px] lg:w-[1090px]   sm:w-[980px] lg:ml-[320px] sm:ml-[55px] bg-white dark:bg-black relative">
-					<div className=" rounded dark:bg-black bg-white ">
-						<div className="bg-white">
-							<img
-								onClick={() => HandleClick("cover")}
-								className="w-full object-cover md:w-[1100px] sm:w-[1000px] lg:w-screen h-[300px]"
-								src={
-									!user?.coverpic?.url || user?.coverpic?.url === ""
-										? "https://flowbite.com/docs/images/examples/image-1@2x.jpg"
-										: user?.coverpic?.url
-								}
-								alt="Click to add images"
-							/>
-						</div>
-					</div>
-
-					<div className="flex items-center space-y-5">
-						<div className="flex items-center">
-							<div className="p-8">
-								<Avatar onClick={() => HandleClick("pro")} size={"2xl"} src={user?.propic?.url} />
-							</div>
-							<div>
-								<Text className="dark:text-white text-black text-2xl font-bold py-1">{user?.name}</Text>
-								<Link to={`/${user?.username}`}>
-									{" "}
-									<Text className="text-gray-500 text-lg w-auto rounded-full hover:bg-neutral-700 font-thin">
-										@{user?.username}
-									</Text>
-								</Link>
-								<div className="flex">
-									<button
-										onClick={() => onFollowersOpen()}
-										className="text-gray-500 my-3 text-lg me-10 font-poppins hover:underline">
-										<span className="dark:text-white text-black">{user?.followers?.length}</span>{" "}
-										Followers
-									</button>
-									{/* Following button */}
-									<button
-										onClick={() => onFollowingOpen()}
-										className="text-gray-500 text-lg font-poppins hover:underline">
-										<span className="dark:text-white text-black">{user?.following?.length}</span>{" "}
-										Following
-									</button>
-								</div>
-								<Text className="text-xl  mt-5 dark:text-white text-black font-thin">{user?.bio}</Text>
-							</div>
-						</div>
-						<div className="ml-[400px]">
-							<button
-								className="text-white h-9 w-24 bg-zinc-700 hover:bg-zinc-800 rounded-3xl"
-								onClick={onOpen}>
-								Edit Profile
-							</button>
-						</div>
+			<div className="mx-auto w-full max-w-[900px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+				<div className="relative">
+					<button onClick={() => HandleClick("cover")} className="block w-full" aria-label="Change cover photo">
+						{user?.coverpic?.url ? (
+							<img className="aspect-[3/1] w-full object-cover" src={user.coverpic.url} alt="Cover" />
+						) : (
+							<div className="aspect-[3/1] w-full bg-gradient-to-br from-purple-200 via-purple-100 to-sky-100 dark:from-purple-950 dark:via-zinc-900 dark:to-sky-950" />
+						)}
+					</button>
+					<button
+						onClick={() => HandleClick("pro")}
+						aria-label="Change profile photo"
+						className="absolute left-4 sm:left-6 -bottom-12 sm:-bottom-16 rounded-full ring-4 ring-white dark:ring-black">
+						<Avatar name={user?.name} src={user?.propic?.url} className="!h-24 !w-24 sm:!h-32 sm:!w-32" />
+					</button>
+				</div>
+				<div className="flex justify-end px-4 sm:px-6 pt-3">
+					<button
+						onClick={onOpen}
+						className="rounded-full border border-gray-300 dark:border-gray-700 px-4 py-1.5 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-900">
+						Edit profile
+					</button>
+				</div>
+				<div className="px-4 sm:px-6 pt-6 sm:pt-8 pb-4">
+					<h1 className="text-xl sm:text-2xl font-bold leading-tight">{user?.name}</h1>
+					<p className="text-[15px] text-gray-500">@{user?.username}</p>
+					{user?.bio && <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line">{user.bio}</p>}
+					<div className="mt-3 flex gap-5 text-[15px]">
+						<button onClick={() => onFollowingOpen()} className="hover:underline">
+							<span className="font-semibold">{user?.following?.length || 0}</span>{" "}
+							<span className="text-gray-500">Following</span>
+						</button>
+						<button onClick={() => onFollowersOpen()} className="hover:underline">
+							<span className="font-semibold">{user?.followers?.length || 0}</span>{" "}
+							<span className="text-gray-500">Followers</span>
+						</button>
 					</div>
 				</div>
 				<FollowersModal
@@ -172,43 +153,35 @@ const Profile = () => {
 					onFollowingClose={onFollowingClose}
 					isFollowingOpen={isFollowingOpen}
 				/>
-				<Tabs className="ml-[320px] mt-8 bg-white dark:bg-black h-auto" isFitted>
-					<TabList mb="1em">
+				<Tabs className="border-t border-gray-200 dark:border-gray-800" isFitted variant="unstyled">
+					<TabList className="border-b border-gray-200 dark:border-gray-800">
 						<Tab
-							className="text-lg"
-							style={{
-								color: activeTab === 0 ? "rgb(147, 51, 234)" : "white",
-								borderBottom: activeTab === 0 ? "4px solid rgb(147, 51, 234)" : "1px solid black"
-							}}
+							className={`py-3 text-[15px] ${activeTab === 0 ? "font-semibold text-gray-900 dark:text-white border-b-2 border-purple-600" : "text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900"}`}
 							onClick={() => setActiveTab(0)}>
 							Posts
 						</Tab>
 						<Tab
-							className="text-lg"
-							style={{
-								color: activeTab === 1 ? "rgb(147, 51, 234)" : "white",
-								borderBottom: activeTab === 1 ? "4px solid rgb(147, 51, 234)" : "1px solid black"
-							}}
+							className={`py-3 text-[15px] ${activeTab === 1 ? "font-semibold text-gray-900 dark:text-white border-b-2 border-purple-600" : "text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900"}`}
 							onClick={() => setActiveTab(1)}>
 							Likes
 						</Tab>
 					</TabList>
 					<TabPanels>
-						<TabPanel>
-							<div className="flex flex-wrap ">
+						<TabPanel className="!p-1 sm:!p-2">
+							<div className="grid grid-cols-3 gap-1 sm:gap-2">
 								{likedPost.length > 0 &&
 									likedPost.map((post) => (
 										<div
 											onClick={onPostModalOpen}
 											key={post?._id} // Assuming 'postId' is a unique identifier for each post
-											className="w-full sm:w-1/2 md:w-1/3 lg:w-1/3 px-2 mb-4 relative"
+											className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 											onMouseEnter={() => setHoveredPostId(post?._id)}
 											onMouseLeave={() => setHoveredPostId(null)}>
-											<img src={post?.media} alt={`post-${post?._id}`} className="w-full" />
+											<img src={post?.media} alt={`post-${post?._id}`} className="h-full w-full object-cover" />
 											{/* {/* Overlay for Like and Comment counts  */}
 											{hoveredPostId === post?._id && (
-												<div className="absolute inset-0 flex items-center justify-center  dark:bg-black bg-opacity-30 dark:bg-opacity-30 text-white px-2 py-1 rounded">
-													<span className="pr-8 dark:text-white text-black">
+												<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">
+													<span>
 														{" "}
 														<FontAwesomeIcon className="pr-2" icon={faHeart} />
 														{post?.likes?.length}
@@ -225,7 +198,7 @@ const Profile = () => {
 														savepost={savepost}
 														PostSave={PostSave}
 													/>
-													<span className="dark:text-white text-black">
+													<span>
 														{" "}
 														<FontAwesomeIcon className="pr-2" icon={faComment} />
 														{post?.comments?.length}
@@ -236,20 +209,20 @@ const Profile = () => {
 									))}
 							</div>
 						</TabPanel>
-						<TabPanel>
-							<div className="flex flex-wrap ">
+						<TabPanel className="!p-1 sm:!p-2">
+							<div className="grid grid-cols-3 gap-1 sm:gap-2">
 								{Posts.map((post) => (
 									<div
 										onClick={onOpenPostModal}
 										key={post._id} // Assuming 'postId' is a unique identifier for each post
-										className="w-full sm:w-1/2 md:w-1/3 lg:w-1/3 px-2 mb-4 relative"
+										className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 										onMouseEnter={() => debouncedSetHoveredPostId(post._id)}
 										onMouseLeave={() => setHoveredPostId(null)}>
-										<img src={post?.media} alt={`post-${post._id}`} className="w-full" />
+										<img src={post?.media} alt={`post-${post._id}`} className="h-full w-full object-cover" />
 										{/* Overlay for Like and Comment counts */}
 										{hoveredPostId === post._id && (
-											<div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-black bg-opacity-30 dark:bg-opacity-30 text-white px-2 py-1 rounded">
-												<span className="pr-8 dark:text-white text-black">
+											<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">
+												<span>
 													{" "}
 													<FontAwesomeIcon className="pr-2" icon={faHeart} />
 													{post?.likes?.length}
@@ -266,7 +239,7 @@ const Profile = () => {
 													savepost={savepost}
 													PostSave={PostSave}
 												/>
-												<span className="dark:text-white text-black">
+												<span>
 													{" "}
 													<FontAwesomeIcon className="pr-2" icon={faComment} />
 													{post?.comments?.length}

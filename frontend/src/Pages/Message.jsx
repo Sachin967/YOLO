@@ -9,7 +9,7 @@ import { useParams } from "react-router-dom";
 const Message = () => {
 	const { userId } = useParams();
 	const { peopleMessaged, setPeopleMessaged, fetchAgain, setFetchAgain } = ChatState();
-	const { people, setpeople } = ChatState();
+	const { people, setpeople, selectedUsers } = ChatState();
 	const { userdetails } = useSelector((state) => state.auth);
 	const FetchChats = async () => {
 		try {
@@ -45,16 +45,22 @@ const Message = () => {
 		FetchChats();
 	}, [fetchAgain, userdetails._id]);
 	return (
-		<div className="flex">
-			<MyChats
-				userId={userId}
-				people={people}
-				peopleMessaged={peopleMessaged}
-				setPeopleMessaged={setPeopleMessaged}
-				fetchAgain={fetchAgain}
-				FetchChats={FetchChats}
-			/>
-			<Chat FetchChats={FetchChats} fetchAgain={fetchAgain} setFetchAgain={setFetchAgain} />
+		<div className="flex h-[calc(100dvh-3.5rem)] sm:h-screen">
+			{/* Phones show the list or the open chat; tablets and up show both. */}
+			<div
+				className={`${selectedUsers ? "hidden md:flex" : "flex"} w-full md:w-[320px] lg:w-[360px] shrink-0 flex-col border-r border-gray-200 dark:border-gray-800`}>
+				<MyChats
+					userId={userId}
+					people={people}
+					peopleMessaged={peopleMessaged}
+					setPeopleMessaged={setPeopleMessaged}
+					fetchAgain={fetchAgain}
+					FetchChats={FetchChats}
+				/>
+			</div>
+			<div className={`${selectedUsers ? "flex" : "hidden md:flex"} min-w-0 flex-1 flex-col`}>
+				<Chat FetchChats={FetchChats} fetchAgain={fetchAgain} setFetchAgain={setFetchAgain} />
+			</div>
 		</div>
 	);
 };

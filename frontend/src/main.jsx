@@ -31,6 +31,10 @@ import Settings from "./Pages/Settings.jsx";
 import { ThemeProvider } from "./Context/Themecontext.jsx";
 import Page404 from "./Pages/Page404.jsx";
 const theme = extendTheme({
+	fonts: {
+		heading: `"Inter", ui-sans-serif, system-ui, sans-serif`,
+		body: `"Inter", ui-sans-serif, system-ui, sans-serif`
+	},
 	components: {
 		Modal: {
 			...modalTheme // Integrate the modalTheme configuration into the Modal component

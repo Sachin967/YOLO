@@ -105,26 +105,26 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 				<>
 					<div
 						onClick={() => handleChatSelection(chat)}
-						className={`flex w-full ${isSelected ? "dark:bg-neutral-800 bg-zinc-400" : ""}`}
+						className={`flex w-full items-center gap-3 px-4 py-3 ${isSelected ? "bg-purple-50 dark:bg-zinc-900" : ""}`}
 						key={chat._id}>
-						<Avatar className="m-5" src={updatedImage || chat?.groupImage?.url} />
-						<div>
-							<h2 className="mt-5 me-2 text-lg dark:text-white text-black font-bold">
+						<Avatar size="md" name={updatedName || chat?.chatName} src={updatedImage || chat?.groupImage?.url} />
+						<div className="min-w-0 flex-1">
+							<h2 className="truncate text-[15px] font-semibold">
 								{updatedName || chat?.chatName}
 							</h2>
 							{console.log(chat?.latestMessage)}
 							{typeof chat?.latestMessage?.content === "object" ? (
 								<h1
-									className={`dark:text-white  text-black ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "font-light" : "font-semibold"}`}>
+									className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
 									Send a photo
 								</h1>
 							) : (
-								<div className="flex items-center">
+								<div className="flex min-w-0 items-center text-sm text-gray-500">
 									{chat?.latestMessage?.senderId === userdetails._id && (
-										<span className="text-light dark:text-white text-black me-1">You: </span>
+										<span className="me-1 shrink-0">You: </span>
 									)}
 									<h1
-										className={`dark:text-white text-black ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "font-light" : chat?.latestMessage?.senderId === userdetails._id ? "font-light" : "font-semibold"}`}>
+										className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : chat?.latestMessage?.senderId === userdetails._id ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
 										{chat?.latestMessage?.content}
 									</h1>
 								</div>
@@ -141,33 +141,33 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 						<>
 							<div
 								onClick={() => handleChatSelection(chat)}
-								className={`flex w-full ${isSelected ? "dark:bg-neutral-800 bg-zinc-400" : ""}`}
+								className={`flex w-full items-center gap-3 px-4 py-3 ${isSelected ? "bg-purple-50 dark:bg-zinc-900" : ""}`}
 								key={chat._id}>
-								<Avatar className="m-5" src={otherUser?.propic?.url} />
-								<div>
-									<h2 className="mt-5 me-2 text-lg dark:text-white text-black font-bold">
+								<Avatar size="md" name={otherUser?.name} src={otherUser?.propic?.url} />
+								<div className="min-w-0 flex-1">
+									<h2 className="truncate text-[15px] font-semibold">
 										{otherUser?.name}
 									</h2>
 									{typeof chat?.latestMessage?.content === "object" ? (
 										<h1
-											className={`dark:text-white text-black ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "font-light" : "font-semibold"}`}>
+											className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
 											Photo
 										</h1>
 									) : (
-										<div className="flex items-center">
+										<div className="flex min-w-0 items-center text-sm text-gray-500">
 											{chat?.latestMessage?.senderId === userdetails._id && (
-												<span className="text-light dark:text-white text-black me-1">
+												<span className="me-1 shrink-0">
 													You:{" "}
 												</span>
 											)}
 											<h1
-												className={`dark:text-white text-black ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "font-light" : chat?.latestMessage?.senderId === userdetails._id ? "font-light" : "font-semibold"}`}>
+												className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : chat?.latestMessage?.senderId === userdetails._id ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
 												{chat?.latestMessage?.content}
 											</h1>
 										</div>
 									)}
 								</div>
-								<h2 className="mt-5 me-2 text-lg text-gray-400 font-normal">@{otherUser?.username}</h2>
+								
 							</div>
 						</>
 					);
@@ -182,38 +182,33 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 		filteredUsers.map((user) => {
 			if (user?.isGroupChat) {
 				return (
-					<div key={user._id} className="flex mt-3 hover:bg-zinc-300 dark:hover:bg-neutral-900">
-						<Avatar className="m-5" src={user?.groupImage?.url} />
-						<h2 className="mt-5 me-2 text-xl dark:text-white text-black font-bold">{user?.chatName}</h2>
-						{/* <h2 className="mt-5 me-2 text-xl">@{user?.username}</h2> */}
+					<div key={user._id} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950">
+						<Avatar size="md" name={user?.chatName} src={user?.groupImage?.url} />
+						<h2 className="truncate text-[15px] font-semibold">{user?.chatName}</h2>
+						{/* <h2 className="truncate text-sm text-gray-500">@{user?.username}</h2> */}
 					</div>
 				);
 			} else {
 				return (
 					<div
 						key={user._id}
-						className="flex mt-3 hover:bg-zinc-300 dark:hover:bg-neutral-900"
+						className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950"
 						onClick={() => AccessChats(user._id)}>
-						<Avatar className="m-5" src={user?.propic?.url} />
-						<h2 className="mt-5 me-2 text-xl dark:text-white text-black font-bold">{user?.name}</h2>
-						<h2 className="mt-5 me-2 text-xl">@{user?.username}</h2>
+						<Avatar size="md" name={user?.name} src={user?.propic?.url} />
+						<h2 className="truncate text-[15px] font-semibold">{user?.name}</h2>
+						<h2 className="truncate text-sm text-gray-500">@{user?.username}</h2>
 					</div>
 				);
 			}
 		});
 
 	return (
-		<div
-			className={
-				setSelectedUsers
-					? "hidden lg:block lg:ml-[320px] overflow-y-auto dark:bg-black bg-white min-h-screen max-h-screen"
-					: " w-[694px] md:w-[1110px] lg:w-[440px]  min-h-screen sm:w-[980px] lg:ml-[320px] sm:ml-[105px] dark:bg-black bg-white overflow-y-auto max-h-screen"
-			}>
-			<div className="flex sm:ml-[270px] lg:ml-0  justify-between items-center">
-				<h2 className="text-2xl text-black dark:text-white font-bold p-3">Messages</h2>
+		<div className="flex h-full min-h-0 flex-col">
+			<div className="flex items-center justify-between px-4 pt-4 pb-2">
+				<h2 className="text-xl font-bold">Messages</h2>
 				<svg
 					onClick={onOpen}
-					className="me-5 dark:text-white text-black cursor-pointer"
+					className="cursor-pointer rounded-full p-1 hover:bg-gray-100 dark:hover:bg-gray-900"
 					aria-label="Create new Group"
 					fill="currentColor"
 					height="26"
@@ -247,7 +242,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 						y2="7.153"></line>
 				</svg>
 			</div>
-			<div className="relative sm:ml-[270px] lg:ml-0">
+			<div className="relative px-4 pb-2">
 				<input
 					value={search}
 					onChange={(e) => {
@@ -256,20 +251,20 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 					onClick={(e) => setShowSearch(true)}
 					type="text"
 					placeholder="Search"
-					className="w-[400px] h-14 bg-transparent ms-5 mt-5 text-black dark:text-white mr-5 pl-14 rounded-full"
+					className="w-full rounded-full border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-zinc-900 py-2.5 pl-10 text-[15px] outline-none focus:border-purple-400"
 					style={{ paddingRight: "2rem" }}
 				/>
 				<FontAwesomeIcon
 					icon={faMagnifyingGlass}
-					className="absolute top-12 left-10 transform -translate-y-1/2 text-black dark:text-white"
+					className="absolute left-8 top-[21px] -translate-y-1/2 text-sm text-gray-500"
 				/>
 			</div>
 			<GroupChatModal FetchChats={FetchChats} filteredUsers={filteredUsers} isOpen={isOpen} onClose={onClose} />
 			{showSearch ? (
-				<div className="mt-3 sm:ml-[270px] lg:ml-0">
+				<div className="min-h-0 flex-1 overflow-y-auto">
 					{search === "" ? (
 						<>
-							<div className="mt-5">
+							<div>
 								{peopleMessaged?.map((chat) => (
 									<React.Fragment key={chat?._id}>
 										<div
@@ -277,7 +272,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 												setSelectedUsers(chat);
 												handleAccessChat(chat);
 											}}
-											className="flex hover:bg-zinc-300 dark:hover:bg-neutral-900">
+											className="flex cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-950">
 											{renderChatDetails(chat)}
 										</div>
 									</React.Fragment>
@@ -289,7 +284,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 					)}
 				</div>
 			) : (
-				<div className="mt-5 sm:ml-[270px]  lg:ml-0">
+				<div className="min-h-0 flex-1 overflow-y-auto">
 					{peopleMessaged?.map((chat) => (
 						<React.Fragment key={chat?._id}>
 							<div
@@ -297,7 +292,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 									setSelectedUsers(chat);
 									handleAccessChat(chat);
 								}}
-								className="flex hover:bg-zinc-300 dark:hover:bg-neutral-900">
+								className="flex cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-950">
 								{renderChatDetails(chat)}
 							</div>
 						</React.Fragment>

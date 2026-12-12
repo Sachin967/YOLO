@@ -184,151 +184,108 @@ const UsersProfile = () => {
 		setisFollowing(!isFollowing);
 	};
 	return (
-		<div className="dark:bg-black bg-white max-h-full min-h-screen">
-			{/* <Heading className="text-white ml-[360px] py-2 " size={"md"}>
-				{user?.name}
-			</Heading> */}
-			{console.log(follow)}
-			<div className="flex md:w-[1110px] lg:w-[1090px] pb-16  sm:w-[980px] lg:ml-[320px] sm:ml-[55px] dark:bg-black bg-white relative">
-				<div className="flex items-start justify-center  h-[450px] rounded dark:bg-black bg-white ">
-					<img
-						className="w-full md:w-[1100px]  sm:w-[1000px] lg:w-screen  max-h-full"
-						src={
-							!user?.coverpic?.url || user?.coverpic?.url === ""
-								? "https://pbs.twimg.com/profile_banners/1483554293168975872/1696101628/1500x500" // Replace this with your placeholder image URL
-								: user?.coverpic?.url
-						}
-						alt=""
-					/>
-
-					<div className="absolute top-[330px] left-[150px] transform -translate-x-1/2">
-						<Avatar size={"2xl"} src={user?.propic?.url} />
-					</div>
+		<div className="mx-auto w-full max-w-[900px] min-h-screen border-x border-gray-200 dark:border-gray-800">
+			<div className="relative">
+				{user?.coverpic?.url ? (
+					<img className="aspect-[3/1] w-full object-cover" src={user.coverpic.url} alt="Cover" />
+				) : (
+					<div className="aspect-[3/1] w-full bg-gradient-to-br from-purple-200 via-purple-100 to-sky-100 dark:from-purple-950 dark:via-zinc-900 dark:to-sky-950" />
+				)}
+				<div className="absolute left-4 sm:left-6 -bottom-12 sm:-bottom-16 rounded-full ring-4 ring-white dark:ring-black">
+					<Avatar name={user?.name} src={user?.propic?.url} className="!h-24 !w-24 sm:!h-32 sm:!w-32" />
 				</div>
-				<div className="absolute top-[320px] left-[290px] flex flex-col  items-start ">
-					<div className="flex items-center justify-between space-x-80 mb-5">
-						<div>
-							<Text className="dark:text-white text-black text-2xl font-bold py-1">{user?.name}</Text>
-							<Link className="dark:text-gray-500 text-lg font-thin" to={`/${user?.username}`}>
-								<Text className="hover:bg-gray-500 hover:rounded-xl">@{user?.username}</Text>
-							</Link>
-						</div>
-						<div className="space-x-16">
-							{" "}
-							{isPrivate && !follow ? (
-								<button
-									onClick={() => SendFollowRequest(user._id)}
-									className={
-										reqested
-											? "text-gray-600 border border-gray-600 h-9 w-24 bg-white dark:bg-black rounded-3xl"
-											: "text-green-600 border border-green-600 h-9 w-24 bg-white dark:bg-black rounded-3xl"
-									}>
-									{reqested ? "Requested" : "Follow"}
-								</button>
-							) : (
-								<button
-									onClick={() => FollowUsers(user._id)}
-									className={
-										follow
-											? "text-red-600 border border-red-600 h-9 w-24 bg-white dark:bg-black rounded-3xl"
-											: "text-green-600 border border-green-600 h-9 w-24 bg-white dark:bg-black rounded-3xl"
-									}>
-									{follow ? "Unfollow" : "Follow"}
-								</button>
-							)}
-							{follow && (
-								<button
-									onClick={() => HandleMessageClick(user._id)}
-									className="text-white h-9 w-24 bg-zinc-700 hover:bg-zinc-800  rounded-3xl ml-auto">
-									Message
-								</button>
-							)}
-							<FontAwesomeIcon
-								onClick={onOptionOpen}
-								className="cursor-pointer p-1 dark:text-white text-black rounded-full ml-auto"
-								icon={faEllipsis}
-								size="2xl"
-							/>
-						</div>
-					</div>
-					<div className="flex my-2">
-						<Text className="text-gray-600  text-lg font-poppins hover:underline ">
-							{" "}
-							<span className="dark:text-white text-black">{post?.length} </span>Posts
-						</Text>
-						{/* Followers button */}
-						<button
-							onClick={() => onFollowersOpen()}
-							className="text-gray-600 mx-10 text-lg font-poppins hover:underline">
-							<span className="dark:text-white text-black"> {user?.followers?.length} </span> Followers
-						</button>
-						{/* Following button */}
-						<button
-							onClick={() => onFollowingOpen()}
-							className="text-gray-600 text-lg font-poppins hover:underline">
-							<span className="dark:text-white text-black"> {user?.following?.length} </span> Following
-						</button>
-					</div>
-					<Text className="p-1 pt-4 dark:text-white text-black text-base ">{user?.bio}</Text>
-					<FollowersModal
-						userId={user._id}
-						onFollowersClose={onFollowersClose}
-						isFollowersOpen={isFollowersOpen}
-					/>
-					<FollowingModal
-						userId={user._id}
-						onFollowingClose={onFollowingClose}
-						isFollowingOpen={isFollowingOpen}
-					/>
+			</div>
+			<div className="flex flex-wrap items-center justify-end gap-2 px-4 sm:px-6 pt-3">
+				{isPrivate && !follow ? (
+					<button
+						onClick={() => SendFollowRequest(user._id)}
+						className={`rounded-full px-5 py-1.5 text-sm font-semibold ${
+							reqested
+								? "border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+								: "bg-gray-900 text-white dark:bg-white dark:text-black hover:opacity-90"
+						}`}>
+						{reqested ? "Requested" : "Follow"}
+					</button>
+				) : (
+					<button
+						onClick={() => FollowUsers(user._id)}
+						className={`rounded-full px-5 py-1.5 text-sm font-semibold ${
+							follow
+								? "border border-gray-300 dark:border-gray-700 hover:border-red-300 hover:text-red-600"
+								: "bg-gray-900 text-white dark:bg-white dark:text-black hover:opacity-90"
+						}`}>
+						{follow ? "Unfollow" : "Follow"}
+					</button>
+				)}
+				{follow && (
+					<button
+						onClick={() => HandleMessageClick(user._id)}
+						className="rounded-full border border-gray-300 dark:border-gray-700 px-5 py-1.5 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-900">
+						Message
+					</button>
+				)}
+				<button
+					onClick={onOptionOpen}
+					aria-label="More options"
+					className="rounded-full border border-gray-300 dark:border-gray-700 p-2 hover:bg-gray-100 dark:hover:bg-gray-900">
+					<FontAwesomeIcon icon={faEllipsis} className="h-4 w-4" />
+				</button>
+			</div>
+			<div className="px-4 sm:px-6 pt-6 sm:pt-8 pb-4">
+				<h1 className="text-xl sm:text-2xl font-bold leading-tight">{user?.name}</h1>
+				<p className="text-[15px] text-gray-500">@{user?.username}</p>
+				{user?.bio && <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line">{user.bio}</p>}
+				<div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
+					<span>
+						<span className="font-semibold">{post?.length || 0}</span> <span className="text-gray-500">Posts</span>
+					</span>
+					<button onClick={() => onFollowersOpen()} className="hover:underline">
+						<span className="font-semibold">{user?.followers?.length || 0}</span>{" "}
+						<span className="text-gray-500">Followers</span>
+					</button>
+					<button onClick={() => onFollowingOpen()} className="hover:underline">
+						<span className="font-semibold">{user?.following?.length || 0}</span>{" "}
+						<span className="text-gray-500">Following</span>
+					</button>
 				</div>
+				<FollowersModal userId={user._id} onFollowersClose={onFollowersClose} isFollowersOpen={isFollowersOpen} />
+				<FollowingModal userId={user._id} onFollowingClose={onFollowingClose} isFollowingOpen={isFollowingOpen} />
 			</div>
 
 			{isPrivate && !follow ? (
-				<>
-					<div className="ml-[380px] border border-gray-600 w-[1000px] h-60 flex justify-center items-center">
-						<div className="dark:text-white text-black text-center">
-							<h1>This Account is Private</h1>
-							<h1 className="">Follow to see their photos and videos.</h1>
-						</div>
-					</div>
-				</>
+				<div className="border-t border-gray-200 dark:border-gray-800 px-6 py-16 text-center">
+					<p className="text-lg font-semibold">This account is private</p>
+					<p className="mt-1 text-[15px] text-gray-500">Follow to see their photos and videos.</p>
+				</div>
 			) : (
-				<Tabs className="ml-[320px] h-screen bg-white dark:bg-black" isFitted>
-					<TabList mb="1em">
+				<Tabs className="border-t border-gray-200 dark:border-gray-800" isFitted variant="unstyled">
+					<TabList className="border-b border-gray-200 dark:border-gray-800">
 						<Tab
-							className="text-lg"
-							style={{
-								color: activeTab === 0 ? "rgb(147, 51, 234)" : "white",
-								borderBottom: activeTab === 0 ? "4px solid rgb(147, 51, 234)" : "1px solid black"
-							}}
+							className={`py-3 text-[15px] ${activeTab === 0 ? "font-semibold text-gray-900 dark:text-white border-b-2 border-purple-600" : "text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900"}`}
 							onClick={() => setActiveTab(0)}>
 							Posts
 						</Tab>
 						<Tab
-							className="text-lg"
-							style={{
-								color: activeTab === 1 ? "rgb(147, 51, 234)" : "white",
-								borderBottom: activeTab === 1 ? "4px solid rgb(147, 51, 234)" : "1px solid black"
-							}}
+							className={`py-3 text-[15px] ${activeTab === 1 ? "font-semibold text-gray-900 dark:text-white border-b-2 border-purple-600" : "text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900"}`}
 							onClick={() => setActiveTab(1)}>
 							Likes
 						</Tab>
 					</TabList>
 					<TabPanels>
-						<TabPanel>
-							<div className="flex flex-wrap ">
+						<TabPanel className="!p-1 sm:!p-2">
+							<div className="grid grid-cols-3 gap-1 sm:gap-2">
 								{post.map((p) => (
 									<div
 										onClick={onOpenPostModal}
 										key={p._id} // Assuming 'postId' is a unique identifier for each p
-										className="w-full sm:w-1/2 md:w-1/3 lg:w-1/3 px-2 mb-4 relative"
+										className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 										onMouseEnter={() => setHoveredPostId(p._id)}
 										onMouseLeave={() => setHoveredPostId(null)}>
-										<img src={p?.media} alt={`p-${p._id}`} className="w-full" />
+										<img src={p?.media} alt={`p-${p._id}`} className="h-full w-full object-cover" />
 										{/* {/* Overlay for Like and Comment counts  */}
 										{hoveredPostId === p._id && (
-											<div className="absolute inset-0 flex items-center justify-center  dark:bg-black bg-white bg-opacity-30 dark:bg-opacity-30 text-white px-2 py-1 rounded">
-												<span className="pr-8 dark:text-white text-black">
+											<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">
+												<span>
 													{" "}
 													<FontAwesomeIcon className="pr-2" icon={faHeart} />
 													{p?.likes?.length}
@@ -345,7 +302,7 @@ const UsersProfile = () => {
 													savepost={savepost}
 													PostSave={PostSave}
 												/>
-												<span className="dark:text-white text-black">
+												<span>
 													{" "}
 													<FontAwesomeIcon className="pr-2" icon={faComment} />
 													{p?.comments?.length}
@@ -356,21 +313,21 @@ const UsersProfile = () => {
 								))}
 							</div>
 						</TabPanel>
-						<TabPanel>
-							<div className="flex flex-wrap">
+						<TabPanel className="!p-1 sm:!p-2">
+							<div className="grid grid-cols-3 gap-1 sm:gap-2">
 								{likedPost.length > 0 &&
 									likedPost.map((post) => (
 										<div
 											onClick={onPostModalOpen}
 											key={post?._id} // Assuming 'postId' is a unique identifier for each post
-											className="w-full sm:w-1/2 md:w-1/3 lg:w-1/3 px-2 mb-4 relative"
+											className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 											onMouseEnter={() => setHoveredPostId(post?._id)}
 											onMouseLeave={() => setHoveredPostId(null)}>
-											<img src={post?.media} alt={`post-${post?._id}`} className="w-full" />
+											<img src={post?.media} alt={`post-${post?._id}`} className="h-full w-full object-cover" />
 											{/* {/* Overlay for Like and Comment counts   */}
 											{hoveredPostId === post?._id && (
-												<div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-black dark:bg-opacity-30 bg-opacity-30 text-white px-2 py-1 rounded">
-													<span className="pr-8 dark:text-white text-black">
+												<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">
+													<span>
 														{" "}
 														<FontAwesomeIcon className="pr-2" icon={faHeart} />
 														{post?.likes?.length}
@@ -387,7 +344,7 @@ const UsersProfile = () => {
 														savepost={savepost}
 														PostSave={PostSave}
 													/>
-													<span className="dark:text-white text-black">
+													<span>
 														{" "}
 														<FontAwesomeIcon className="pr-2" icon={faComment} />
 														{post?.comments?.length}
