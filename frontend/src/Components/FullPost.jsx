@@ -242,17 +242,29 @@ const FullPost = ({
 							<div className="flex min-h-0 flex-1 flex-col border-gray-200 dark:border-zinc-800 md:w-[400px] md:flex-none md:border-l">
 								<div className="flex items-center gap-3 border-b border-gray-200 dark:border-zinc-800 px-4 py-3 pr-14">
 									<Link to={`/${userData?.username}`} onClick={onClosePostModal} className="shrink-0">
-										<Avatar size="sm" name={userData?.name || userData?.username} src={userData?.propic?.url} />
+										<Avatar
+											size="sm"
+											name={userData?.name || userData?.username}
+											src={userData?.propic?.url}
+										/>
 									</Link>
 									<div className="min-w-0 flex-1 leading-tight">
-										<Link to={`/${userData?.username}`} onClick={onClosePostModal} className="block truncate text-[15px] font-semibold hover:underline">
+										<Link
+											to={`/${userData?.username}`}
+											onClick={onClosePostModal}
+											className="block truncate text-[15px] font-semibold hover:underline">
 											{userData?.name || userData?.username}
 										</Link>
 										{(specificPost?.location || poster?.location) && (
-											<p className="truncate text-sm text-gray-500">{specificPost?.location || poster?.location}</p>
+											<p className="truncate text-sm text-gray-500">
+												{specificPost?.location || poster?.location}
+											</p>
 										)}
 									</div>
-									<button onClick={onBasicOpen} aria-label="Post options" className="rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800">
+									<button
+										onClick={onBasicOpen}
+										aria-label="Post options"
+										className="rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800">
 										<FontAwesomeIcon icon={faEllipsis} />
 									</button>
 								</div>
@@ -260,7 +272,12 @@ const FullPost = ({
 								<div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
 									{(specificPost?.textmedia || poster?.textmedia) && (
 										<div className="flex gap-3 pb-4">
-											<Avatar size="sm" name={userData?.name || userData?.username} src={userData?.propic?.url} className="shrink-0" />
+											<Avatar
+												size="sm"
+												name={userData?.name || userData?.username}
+												src={userData?.propic?.url}
+												className="shrink-0"
+											/>
 											<p className="text-[15px] leading-relaxed">
 												<span className="font-semibold">{userData?.username}</span>{" "}
 												{specificPost?.textmedia || poster?.textmedia}
@@ -268,17 +285,25 @@ const FullPost = ({
 										</div>
 									)}
 									{comments.length === 0 && (
-										<p className="py-8 text-center text-sm text-gray-500">No comments yet. Start the conversation.</p>
+										<p className="py-8 text-center text-sm text-gray-500">
+											No comments yet. Start the conversation.
+										</p>
 									)}
 									{comments.length > 0 &&
 										comments?.map((comment) => (
 											<div key={comment._id} className="flex gap-3 py-2.5">
-												<Link to={`/${comment?.username}`} onClick={onClosePostModal} className="shrink-0">
+												<Link
+													to={`/${comment?.username}`}
+													onClick={onClosePostModal}
+													className="shrink-0">
 													<Avatar size="sm" name={comment?.name} src={comment?.propic?.url} />
 												</Link>
 												<div className="min-w-0 flex-1">
 													<p className="text-[15px] leading-snug">
-														<Link to={`/${comment?.username}`} onClick={onClosePostModal} className="font-semibold hover:underline">
+														<Link
+															to={`/${comment?.username}`}
+															onClick={onClosePostModal}
+															className="font-semibold hover:underline">
 															{comment?.name}
 														</Link>{" "}
 														<span className="break-words">{comment?.content}</span>
@@ -287,7 +312,9 @@ const FullPost = ({
 														<span>{formatDate(comment?.createdAt)}</span>
 														<Popover placement="bottom-start">
 															<PopoverTrigger>
-																<button className="font-semibold hover:text-gray-900 dark:hover:text-white">Reply</button>
+																<button className="font-semibold hover:text-gray-900 dark:hover:text-white">
+																	Reply
+																</button>
 															</PopoverTrigger>
 															<PopoverContent className="!rounded-xl !border-gray-200 dark:!border-zinc-700 dark:!bg-zinc-900 p-3">
 																<PopoverArrow />
@@ -306,7 +333,10 @@ const FullPost = ({
 																</button>
 															</PopoverContent>
 														</Popover>
-														<button onClick={() => handleClick(comment._id)} aria-label="Comment options" className="hover:text-gray-900 dark:hover:text-white">
+														<button
+															onClick={() => handleClick(comment._id)}
+															aria-label="Comment options"
+															className="hover:text-gray-900 dark:hover:text-white">
 															<FontAwesomeIcon icon={faEllipsis} />
 														</button>
 													</div>
@@ -314,7 +344,10 @@ const FullPost = ({
 														<div className="mt-2 space-y-2 border-l-2 border-gray-200 dark:border-zinc-800 pl-3">
 															{comment.replies.map((reply, index) => (
 																<p key={index} className="text-sm leading-snug">
-																	<Link to={`/${reply?.username}`} onClick={onClosePostModal} className="font-semibold hover:underline">
+																	<Link
+																		to={`/${reply?.username}`}
+																		onClick={onClosePostModal}
+																		className="font-semibold hover:underline">
 																		{reply?.username}
 																	</Link>{" "}
 																	{reply?.replyText}
@@ -342,13 +375,19 @@ const FullPost = ({
 											aria-label={like ? "Unlike" : "Like"}
 											className={`flex items-center gap-2 rounded-full p-2 transition-colors hover:bg-red-50 dark:hover:bg-red-950 ${like ? "text-red-600" : "text-gray-700 dark:text-gray-300"}`}>
 											<FontAwesomeIcon icon={faHeart} className="text-[22px]" />
-											<span className="text-sm font-semibold tabular-nums">{likeCount > 0 ? likeCount : ""}</span>
+											<span className="text-sm font-semibold tabular-nums">
+												{likeCount > 0 ? likeCount : ""}
+											</span>
 										</button>
 										<button
 											onClick={() => PostSave(postId)}
 											aria-label={savepost ? "Remove bookmark" : "Bookmark"}
 											className={`rounded-full p-2.5 hover:bg-purple-50 dark:hover:bg-purple-950 ${savepost ? "text-purple-600" : "text-gray-700 dark:text-gray-300"}`}>
-											{savepost ? <ImBookmark className="h-5 w-5" /> : <GrBookmark className="h-5 w-5" />}
+											{savepost ? (
+												<ImBookmark className="h-5 w-5" />
+											) : (
+												<GrBookmark className="h-5 w-5" />
+											)}
 										</button>
 									</div>
 									<div className="relative flex items-center gap-2 px-3 pb-3 pt-1">
@@ -357,7 +396,10 @@ const FullPost = ({
 												<EmojiPicker onEmojiClick={addEmoji} />
 											</div>
 										)}
-										<button onClick={openEmoji} aria-label="Add emoji" className="rounded-full p-1.5 text-gray-500 hover:text-purple-600">
+										<button
+											onClick={openEmoji}
+											aria-label="Add emoji"
+											className="rounded-full p-1.5 text-gray-500 hover:text-purple-600">
 											<FontAwesomeIcon icon={faFaceSurprise} className="text-xl" />
 										</button>
 										<input

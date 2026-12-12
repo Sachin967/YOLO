@@ -84,7 +84,14 @@ const SideBar = ({ userinfo }) => {
 		{ to: "/home", label: "Home", Icon: HomeIcon, active: isHome },
 		{ to: "/search", label: "Search", Icon: SearchIcon, active: isSearch },
 		{ to: "/messages", label: "Messages", Icon: MessageIcon, active: isMessages },
-		{ to: "/notifications", label: "Notifications", Icon: BellIcon, active: isNotification, badge: notificationCount, onClick: HandleNotificationCount },
+		{
+			to: "/notifications",
+			label: "Notifications",
+			Icon: BellIcon,
+			active: isNotification,
+			badge: notificationCount,
+			onClick: HandleNotificationCount
+		},
 		{ to: `/${userdetails.username}/saved`, label: "Bookmarks", Icon: BookmarkIcon, active: isBookmark },
 		{ to: "/profile", label: "Profile", Icon: ProfileIcon, active: isProfile }
 	];
@@ -132,10 +139,14 @@ const SideBar = ({ userinfo }) => {
 							</button>
 						</PopoverTrigger>
 						<PopoverContent className="!w-60 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-zinc-900 shadow-lg">
-							<Link to="/settings/change-password" className="flex items-center gap-3 px-4 py-3 text-[15px] hover:bg-gray-100 dark:hover:bg-zinc-800">
+							<Link
+								to="/settings/change-password"
+								className="flex items-center gap-3 px-4 py-3 text-[15px] hover:bg-gray-100 dark:hover:bg-zinc-800">
 								<RiSettings5Line className="text-xl" /> Settings
 							</Link>
-							<button onClick={() => toggleTheme()} className="flex w-full items-center gap-3 px-4 py-3 text-[15px] hover:bg-gray-100 dark:hover:bg-zinc-800">
+							<button
+								onClick={() => toggleTheme()}
+								className="flex w-full items-center gap-3 px-4 py-3 text-[15px] hover:bg-gray-100 dark:hover:bg-zinc-800">
 								<GoMoon className="text-xl" /> Switch appearance
 							</button>
 							<button className="flex w-full items-center gap-3 px-4 py-3 text-[15px] hover:bg-gray-100 dark:hover:bg-zinc-800">
@@ -166,18 +177,27 @@ const SideBar = ({ userinfo }) => {
 					.filter((n) => ["Home", "Search", "Messages", "Notifications", "Profile"].includes(n.label))
 					.flatMap((n, i) => {
 						const item = (
-							<Link key={n.label} to={n.to} onClick={n.onClick} aria-label={n.label} className="relative p-2">
+							<Link
+								key={n.label}
+								to={n.to}
+								onClick={n.onClick}
+								aria-label={n.label}
+								className="relative p-2">
 								<n.Icon active={n.active} />
 								<Badge count={n.badge} />
 							</Link>
 						);
 						return i === 2
 							? [
-									<button key="post" onClick={onOpen} aria-label="New post" className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 text-white">
+									<button
+										key="post"
+										onClick={onOpen}
+										aria-label="New post"
+										className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 text-white">
 										<PlusIcon width={22} height={22} />
 									</button>,
 									item
-							  ]
+								]
 							: [item];
 					})}
 			</nav>

@@ -107,7 +107,10 @@ const Profile = () => {
 		<>
 			<div className="mx-auto w-full max-w-[900px] min-h-screen border-x border-gray-200 dark:border-gray-800">
 				<div className="relative">
-					<button onClick={() => HandleClick("cover")} className="block w-full" aria-label="Change cover photo">
+					<button
+						onClick={() => HandleClick("cover")}
+						className="block w-full"
+						aria-label="Change cover photo">
 						{user?.coverpic?.url ? (
 							<img className="aspect-[3/1] w-full object-cover" src={user.coverpic.url} alt="Cover" />
 						) : (
@@ -177,7 +180,11 @@ const Profile = () => {
 											className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 											onMouseEnter={() => setHoveredPostId(post?._id)}
 											onMouseLeave={() => setHoveredPostId(null)}>
-											<img src={post?.media} alt={`post-${post?._id}`} className="h-full w-full object-cover" />
+											<img
+												src={post?.media}
+												alt={`post-${post?._id}`}
+												className="h-full w-full object-cover"
+											/>
 											{/* {/* Overlay for Like and Comment counts  */}
 											{hoveredPostId === post?._id && (
 												<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">
@@ -218,7 +225,11 @@ const Profile = () => {
 										className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 										onMouseEnter={() => debouncedSetHoveredPostId(post._id)}
 										onMouseLeave={() => setHoveredPostId(null)}>
-										<img src={post?.media} alt={`post-${post._id}`} className="h-full w-full object-cover" />
+										<img
+											src={post?.media}
+											alt={`post-${post._id}`}
+											className="h-full w-full object-cover"
+										/>
 										{/* Overlay for Like and Comment counts */}
 										{hoveredPostId === post._id && (
 											<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">

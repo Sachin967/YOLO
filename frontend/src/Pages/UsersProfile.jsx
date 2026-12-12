@@ -237,7 +237,8 @@ const UsersProfile = () => {
 				{user?.bio && <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line">{user.bio}</p>}
 				<div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
 					<span>
-						<span className="font-semibold">{post?.length || 0}</span> <span className="text-gray-500">Posts</span>
+						<span className="font-semibold">{post?.length || 0}</span>{" "}
+						<span className="text-gray-500">Posts</span>
 					</span>
 					<button onClick={() => onFollowersOpen()} className="hover:underline">
 						<span className="font-semibold">{user?.followers?.length || 0}</span>{" "}
@@ -248,8 +249,16 @@ const UsersProfile = () => {
 						<span className="text-gray-500">Following</span>
 					</button>
 				</div>
-				<FollowersModal userId={user._id} onFollowersClose={onFollowersClose} isFollowersOpen={isFollowersOpen} />
-				<FollowingModal userId={user._id} onFollowingClose={onFollowingClose} isFollowingOpen={isFollowingOpen} />
+				<FollowersModal
+					userId={user._id}
+					onFollowersClose={onFollowersClose}
+					isFollowersOpen={isFollowersOpen}
+				/>
+				<FollowingModal
+					userId={user._id}
+					onFollowingClose={onFollowingClose}
+					isFollowingOpen={isFollowingOpen}
+				/>
 			</div>
 
 			{isPrivate && !follow ? (
@@ -323,7 +332,11 @@ const UsersProfile = () => {
 											className="relative aspect-square cursor-pointer overflow-hidden bg-gray-100 dark:bg-gray-900"
 											onMouseEnter={() => setHoveredPostId(post?._id)}
 											onMouseLeave={() => setHoveredPostId(null)}>
-											<img src={post?.media} alt={`post-${post?._id}`} className="h-full w-full object-cover" />
+											<img
+												src={post?.media}
+												alt={`post-${post?._id}`}
+												className="h-full w-full object-cover"
+											/>
 											{/* {/* Overlay for Like and Comment counts   */}
 											{hoveredPostId === post?._id && (
 												<div className="absolute inset-0 flex items-center justify-center gap-6 bg-black/40 text-white font-semibold">

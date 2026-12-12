@@ -161,7 +161,9 @@ const Notification = () => {
 	const renderNotification = (not) => {
 		return (
 			<>
-				<div className="flex items-center gap-3 overflow-hidden px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950" key={not._id}>
+				<div
+					className="flex items-center gap-3 overflow-hidden px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950"
+					key={not._id}>
 					{not?.notificationType === "like" && (
 						<>
 							<FontAwesomeIcon
@@ -175,8 +177,8 @@ const Notification = () => {
 							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
 								<h2 className="text-[15px] leading-snug break-words">
-									<span className="font-semibold">@{not?.userDetail?.username}</span>{" "} just liked
-									your post
+									<span className="font-semibold">@{not?.userDetail?.username}</span> just liked your
+									post
 								</h2>
 							</Link>
 							<img
@@ -201,7 +203,11 @@ const Notification = () => {
 					)}
 					{not?.notificationType === "follow" && (
 						<>
-							<FontAwesomeIcon className="w-5 shrink-0 text-lg" icon={faUser} style={{ color: "#1d9bf0" }} />
+							<FontAwesomeIcon
+								className="w-5 shrink-0 text-lg"
+								icon={faUser}
+								style={{ color: "#1d9bf0" }}
+							/>
 							<Link to={`/${not?.userDetail?.username}`}>
 								{" "}
 								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
@@ -209,15 +215,19 @@ const Notification = () => {
 							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
 								<h2 className="text-[15px] leading-snug break-words">
-									<span className="font-semibold">@{not?.userDetail?.username}</span>{" "}
-									started following you
+									<span className="font-semibold">@{not?.userDetail?.username}</span> started
+									following you
 								</h2>
 							</Link>
 						</>
 					)}
 					{not?.notificationType === "request" && (
 						<>
-							<FontAwesomeIcon className="w-5 shrink-0 text-lg" icon={faUser} style={{ color: "#1d9bf0" }} />
+							<FontAwesomeIcon
+								className="w-5 shrink-0 text-lg"
+								icon={faUser}
+								style={{ color: "#1d9bf0" }}
+							/>
 							<Link to={`/${not?.userDetail?.username}`}>
 								{" "}
 								<Avatar size={"sm"} className="shrink-0" src={not?.userDetail?.propic?.url} />
@@ -225,8 +235,8 @@ const Notification = () => {
 							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
 								<h2 className="text-[15px] leading-snug break-words">
-									<span className="font-semibold">@{not?.userDetail?.username}</span>{" "}
-									requested to follow you
+									<span className="font-semibold">@{not?.userDetail?.username}</span> requested to
+									follow you
 								</h2>
 							</Link>
 							<button
@@ -255,8 +265,8 @@ const Notification = () => {
 							<Link to={`/${not?.userDetail?.username}`} className="min-w-0 flex-1">
 								{" "}
 								<h2 className="text-[15px] leading-snug break-words">
-									<span className="font-semibold">@{not?.userDetail?.username}</span>{" "}
-									commented on your post
+									<span className="font-semibold">@{not?.userDetail?.username}</span> commented on
+									your post
 								</h2>
 							</Link>
 							<img
@@ -281,7 +291,9 @@ const Notification = () => {
 						</>
 					)}
 
-					<p className="hidden xs:block shrink-0 whitespace-nowrap text-right text-sm text-gray-500">{timeAgo(not.createdAt)}</p>
+					<p className="hidden xs:block shrink-0 whitespace-nowrap text-right text-sm text-gray-500">
+						{timeAgo(not.createdAt)}
+					</p>
 				</div>
 			</>
 		);
@@ -318,7 +330,9 @@ const Notification = () => {
 							<>
 								<div className="px-6 py-20 text-center">
 									<h2 className="text-xl font-bold">No notifications yet</h2>
-									<p className="mt-1 text-[15px] text-gray-500">Likes, comments and new followers will show up here.</p>
+									<p className="mt-1 text-[15px] text-gray-500">
+										Likes, comments and new followers will show up here.
+									</p>
 								</div>
 							</>
 						)}

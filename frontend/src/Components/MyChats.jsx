@@ -107,11 +107,13 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 						onClick={() => handleChatSelection(chat)}
 						className={`flex w-full items-center gap-3 px-4 py-3 ${isSelected ? "bg-purple-50 dark:bg-zinc-900" : ""}`}
 						key={chat._id}>
-						<Avatar size="md" name={updatedName || chat?.chatName} src={updatedImage || chat?.groupImage?.url} />
+						<Avatar
+							size="md"
+							name={updatedName || chat?.chatName}
+							src={updatedImage || chat?.groupImage?.url}
+						/>
 						<div className="min-w-0 flex-1">
-							<h2 className="truncate text-[15px] font-semibold">
-								{updatedName || chat?.chatName}
-							</h2>
+							<h2 className="truncate text-[15px] font-semibold">{updatedName || chat?.chatName}</h2>
 							{console.log(chat?.latestMessage)}
 							{typeof chat?.latestMessage?.content === "object" ? (
 								<h1
@@ -145,9 +147,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 								key={chat._id}>
 								<Avatar size="md" name={otherUser?.name} src={otherUser?.propic?.url} />
 								<div className="min-w-0 flex-1">
-									<h2 className="truncate text-[15px] font-semibold">
-										{otherUser?.name}
-									</h2>
+									<h2 className="truncate text-[15px] font-semibold">{otherUser?.name}</h2>
 									{typeof chat?.latestMessage?.content === "object" ? (
 										<h1
 											className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
@@ -156,9 +156,7 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 									) : (
 										<div className="flex min-w-0 items-center text-sm text-gray-500">
 											{chat?.latestMessage?.senderId === userdetails._id && (
-												<span className="me-1 shrink-0">
-													You:{" "}
-												</span>
+												<span className="me-1 shrink-0">You: </span>
 											)}
 											<h1
 												className={`truncate ${chat?.latestMessage?.readBy.includes(userdetails._id) ? "" : chat?.latestMessage?.senderId === userdetails._id ? "" : "font-semibold text-gray-900 dark:text-white"}`}>
@@ -167,7 +165,6 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 										</div>
 									)}
 								</div>
-								
 							</div>
 						</>
 					);
@@ -182,7 +179,9 @@ const MyChats = ({ userId, fetchAgain, people, setpeople, peopleMessaged, setPeo
 		filteredUsers.map((user) => {
 			if (user?.isGroupChat) {
 				return (
-					<div key={user._id} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950">
+					<div
+						key={user._id}
+						className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-950">
 						<Avatar size="md" name={user?.chatName} src={user?.groupImage?.url} />
 						<h2 className="truncate text-[15px] font-semibold">{user?.chatName}</h2>
 						{/* <h2 className="truncate text-sm text-gray-500">@{user?.username}</h2> */}

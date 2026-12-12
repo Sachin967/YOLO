@@ -38,15 +38,21 @@ const Bookmark = () => {
 					Bookmarks
 				</h1>
 				{savedpost?.map((post) => (
-					<article key={post?._id} className="flex gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-4">
+					<article
+						key={post?._id}
+						className="flex gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-4">
 						<Link to={`/${post.userDetail.username}`} className="shrink-0">
 							<Avatar size="md" name={post?.userDetail?.name} src={post?.userDetail?.propic?.url} />
 						</Link>
 						<div className="min-w-0 flex-1">
 							<div className="flex items-start gap-2">
 								<Link to={`/${post.userDetail.username}`} className="min-w-0 flex-1 leading-tight">
-									<span className="truncate text-[15px] font-semibold hover:underline">{post?.userDetail?.name}</span>{" "}
-									<span className="truncate text-[15px] text-gray-500">@{post.userDetail.username}</span>
+									<span className="truncate text-[15px] font-semibold hover:underline">
+										{post?.userDetail?.name}
+									</span>{" "}
+									<span className="truncate text-[15px] text-gray-500">
+										@{post.userDetail.username}
+									</span>
 								</Link>
 								<button
 									onClick={() => PostSave(post?._id)}
@@ -69,7 +75,9 @@ const Bookmark = () => {
 				{savedpost.length < 1 && (
 					<div className="px-6 py-20 text-center">
 						<h2 className="text-2xl font-bold">Save posts for later</h2>
-						<p className="mt-2 text-[15px] text-gray-500">Bookmark posts to easily find them again in the future.</p>
+						<p className="mt-2 text-[15px] text-gray-500">
+							Bookmark posts to easily find them again in the future.
+						</p>
 					</div>
 				)}
 			</section>

@@ -140,10 +140,15 @@ const Search = () => {
 											key={recentUser?._id}
 											onClick={() => handleUserClick(recentUser)}
 											className="flex cursor-pointer items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-950">
-											<Avatar size="md" name={recentUser?.name} src={recentUser?.propic?.url}></Avatar>
+											<Avatar
+												size="md"
+												name={recentUser?.name}
+												src={recentUser?.propic?.url}></Avatar>
 											<div className="min-w-0 flex-1 leading-tight">
 												<p className="truncate text-[15px] font-semibold">{recentUser?.name}</p>
-												<p className="truncate text-sm text-gray-500">@{recentUser?.username}</p>
+												<p className="truncate text-sm text-gray-500">
+													@{recentUser?.username}
+												</p>
 											</div>
 											<button
 												onClick={(e) => RemoveUser(e, recentUser)}

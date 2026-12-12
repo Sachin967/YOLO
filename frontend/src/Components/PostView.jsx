@@ -93,17 +93,30 @@ const PostView = ({ post, ShowPosts, fetchData }) => {
 							onClick={() => likeFunction(_id)}
 							aria-label={like ? "Unlike" : "Like"}
 							className={`${iconBtn} hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950 ${like ? "text-red-600" : ""}`}>
-							{like ? <FontAwesomeIcon icon={faHeart} className="text-[20px]" /> : <CiHeart className="text-[24px]" />}
+							{like ? (
+								<FontAwesomeIcon icon={faHeart} className="text-[20px]" />
+							) : (
+								<CiHeart className="text-[24px]" />
+							)}
 							<span className="text-sm tabular-nums">{likeCount ?? likes?.length ?? 0}</span>
 						</button>
-						<button onClick={handleCommentClick} aria-label="Comments" className={`${iconBtn} hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950`}>
+						<button
+							onClick={handleCommentClick}
+							aria-label="Comments"
+							className={`${iconBtn} hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950`}>
 							<FontAwesomeIcon icon={faComment} className="text-[19px]" />
 							<span className="text-sm tabular-nums">{comments?.length || 0}</span>
 						</button>
-						<button onClick={onShareOpen} aria-label="Share" className={`${iconBtn} hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-950`}>
+						<button
+							onClick={onShareOpen}
+							aria-label="Share"
+							className={`${iconBtn} hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-950`}>
 							<FontAwesomeIcon icon={faArrowUpFromBracket} className="text-[18px]" />
 						</button>
-						<button onClick={() => PostSave(_id)} aria-label={savepost ? "Remove bookmark" : "Bookmark"} className={`${iconBtn} hover:bg-purple-50 hover:text-purple-600 dark:hover:bg-purple-950 ${savepost ? "text-purple-600" : ""}`}>
+						<button
+							onClick={() => PostSave(_id)}
+							aria-label={savepost ? "Remove bookmark" : "Bookmark"}
+							className={`${iconBtn} hover:bg-purple-50 hover:text-purple-600 dark:hover:bg-purple-950 ${savepost ? "text-purple-600" : ""}`}>
 							{savepost ? <ImBookmark className="text-[18px]" /> : <GrBookmark className="text-[18px]" />}
 						</button>
 					</div>
